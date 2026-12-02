@@ -1,4 +1,4 @@
-var CACHE='kkokdu-v5';
+var CACHE='kkokdu-v7';
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(['./','./index.html']);}));
   self.skipWaiting();

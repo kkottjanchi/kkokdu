@@ -149,13 +149,14 @@ button.mrow:active{transform:translate(1px,1px)}
   <span style="color:#b5402e">점선 친 낱말</span>을 짚으면 뜻이 뜹니다 · 놓친 대사는 &lsquo;지난 대사&rsquo;, 건너뛰려면 &lsquo;거리 고르기&rsquo;<br>
   전승 구성 — 첫째 마당: 박첨지유람·피조리·꼭두각시·이시미 / 둘째 마당: 매사냥·상여·절 짓고 허는 거리<br>
   국가무형유산 남사당놀이의 인형극 '덜미'를 바탕으로 함 · 서체: Galmuri(자유 서체)<br>
-  <a href="./show/">공연 안내 — 12.11(금)·12(토) 김희수아트센터 SPACE1, 무료</a></footer>
+  <a href="https://naver.me/5fdtS1AF">공연 예약 — 12.11(금) 19:30·12(토) 15:00 김희수아트센터 SPACE1, 무료</a></footer>
 </div>
 
 <script>
 (function(){
 "use strict";
 var SHOW_URL='./show/'; // 공연 상세페이지
+var RSV_URL='https://naver.me/5fdtS1AF'; // 네이버 예약 (무료)
 var FORCE_GO=0; // render-debug
 try{var qm=location.search.match(/go=(\d)/); if(qm) FORCE_GO=+qm[1];}catch(e){}
 var RM=false; try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
@@ -864,7 +865,7 @@ function showTitle(){
   elOvl.classList.add('title');
   setActions([{label:'덜미 올리기',hot:true,fn:function(){buk(); learn('덜미'); nextScene();}},
               {label:'거리 고르기',nav:true,fn:function(){showMenu(showTitle);}},
-              {label:'공연 안내',nav:true,fn:function(){buk(); location.href=SHOW_URL;}}]);
+              {label:'공연 예약 (무료)',nav:true,fn:function(){buk(); location.href=RSV_URL;}}]);
 }
 
 /* ---------- 관객 문답(다섯 고개) ---------- */
@@ -913,7 +914,7 @@ function ending(){
       '<div class="ov-sub">구경값 엽전 <b>'+SCORE+'닢</b> · 남사당 서열로 치면 <b>'+rank[0]+'</b><br>'+rank[1]+'</div>'+
       '<div class="ov-sub">꼭두각시놀음은 지금도 공연 중이니 — 진짜 포장 앞에서 봅시다.<br>'+
       '<span class="show">12.11(금) 19:30 · 12.12(토) 15:00<br>김희수아트센터 SPACE1 · 무료</span></div>');
-  setActions([{label:'공연 보러 가기',hot:true,fn:function(){buk(); location.href=SHOW_URL;}},
+  setActions([{label:'공연 예약하기 (무료)',hot:true,fn:function(){buk(); location.href=RSV_URL;}},
               {label:'처음부터 다시',nav:true,fn:function(){showTitle();}},
               {label:'말 풀이',nav:true,fn:function(){showTerms('end');}}]);
 }
