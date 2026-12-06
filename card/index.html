@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 잘 보내고 2027 덕담 한 장 — 꼭두각시놀음</title>
+<meta property="og:title" content="2026 잘 보내고 2027 덕담 한 장">
+<meta property="og:description" content="꼭두각시놀음에 나오는 스물넷이 한마디씩 합니다. 점이 아니라 덕담입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700;800;900&family=Noto+Serif+KR:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1714;--red:#d93a22;--paper:#efe6d6;--cloth:#243a5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Serif KR",SerifK,serif;color:var(--ink);background:var(--paper) url("assets/paper_warm.png");min-height:100vh;position:relative}
+body::after{content:"";position:fixed;inset:0;background:url("assets/grain_coarse.png");mix-blend-mode:multiply;opacity:.35;pointer-events:none;z-index:50}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 40px 60px}
+header{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:6px solid var(--ink);padding-bottom:18px}
+h1{font-weight:900;font-size:clamp(40px,8.4vw,92px);line-height:.98;letter-spacing:-.04em}
+h1 em{font-style:normal;color:var(--red)}
+.side{font-family:"Noto Sans KR",SansK,sans-serif;font-size:15px;line-height:1.5;text-align:right;font-weight:500}
+.side b{display:block;font-size:13px;font-weight:700;letter-spacing:.08em}
+.how{font-family:"Noto Sans KR",SansK,sans-serif;font-size:clamp(15px,2vw,20px);font-weight:500;margin:16px 0 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.how span:last-child{font-size:13px;opacity:.75;align-self:center}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:9px}.wrap{padding:26px 16px 40px}header{grid-template-columns:1fr}.side{text-align:left;margin-top:10px}}
+.card{aspect-ratio:5/7;border:3px solid var(--ink);background:var(--cloth);cursor:pointer;position:relative;overflow:hidden;transition:transform .15s}
+.card:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.card:nth-child(3n):hover{transform:translateY(-8px) rotate(1.5deg)}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card.done{opacity:.28;pointer-events:none}
+.card.me{opacity:1;outline:5px solid var(--red);outline-offset:3px}
+footer a{color:inherit}
+footer{font-family:"Noto Sans KR",SansK,sans-serif;font-size:12.5px;line-height:1.7;margin-top:26px;border-top:2px solid var(--ink);padding-top:12px;opacity:.85}
+@media(max-width:560px){.nm{font-size:40px}.say{font-size:18px}.row.next .say{font-size:21px}.row{grid-template-columns:52px 1fr;gap:10px}.yr{font-size:18px}.txt{padding:14px 16px 18px}.btns{flex-wrap:wrap}.btns button{flex:1 1 45%}#save{flex:1 1 100%}.how span:last-child{font-size:12px}}
+/* 결과 */
+#res{position:fixed;inset:0;background:rgba(26,23,20,.78);display:none;z-index:40;overflow:auto;padding:24px 12px}
+#res.on{display:block}
+.out{max-width:540px;margin:0 auto;background:var(--paper) url("assets/paper_warm.png");border:4px solid var(--ink);animation:up .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes up{from{transform:translateY(60px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.pic{position:relative;border-bottom:4px solid var(--ink);background:#e2d5bd}
+.pic svg{display:block;width:100%;height:auto}
+.no{position:absolute;left:14px;top:10px;font-family:"Noto Sans KR",SansK,sans-serif;font-weight:800;font-size:14px;letter-spacing:.06em}
+.txt{padding:18px 24px 22px}
+.nm{font-weight:900;font-size:54px;letter-spacing:-.04em;line-height:1.05}
+.nm small{display:block;font-family:"Noto Sans KR",SansK,sans-serif;font-size:13px;font-weight:600;letter-spacing:0;margin-top:6px;opacity:.8}
+.src{font-family:"Noto Sans KR",SansK,sans-serif;font-size:14.5px;line-height:1.55;border-left:5px solid var(--ink);padding-left:12px;margin:16px 0 18px}
+.src i{font-style:normal;font-size:12px;opacity:.7;display:block;margin-top:2px}
+.row{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:13px 0;border-top:1.5px solid var(--ink);align-items:start}
+.yr{font-family:"Noto Sans KR",SansK,sans-serif;font-weight:900;font-size:22px;line-height:1.2}
+.row.next .yr{color:var(--red)}
+.say{font-size:21px;font-weight:600;line-height:1.5;word-break:keep-all}
+.row.next .say{font-size:25px;font-weight:800}
+.fine{font-family:"Noto Sans KR",SansK,sans-serif;font-size:11.5px;opacity:.7;margin-top:10px;line-height:1.6}
+.btns{display:flex;gap:10px;margin-top:16px}
+button{font-family:"Noto Sans KR",SansK,sans-serif;font-weight:800;font-size:16px;padding:13px 10px;border:3px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;flex:1}
+button.sub{background:transparent;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>2026 잘 보내고<br><em>2027</em> 덕담 한 장</h1>
+    <div class="side">꼭두각시놀음에 나오는<br>스물넷이 한마디씩 합니다</div>
+  </header>
+  <div class="how"><span>한 장만 고르세요. 누가 나올지는 뒤집어 봐야 압니다.</span><span>점이 아닙니다. 덕담입니다. 나쁜 말은 한 장도 없습니다.</span></div>
+  <div class="grid" id="grid"></div>
+  <footer>
+    인물 이름과 근거 한 줄은 2002 꼭두각시 인형극 대본(구술 박용태, 정리 조문식)의 표기와 쪽수를 따랐습니다. 인형 그림은 진열장 사진을 보고 도형으로 옮긴 것입니다. 사진이 없는 인물은 대본만 보고 그렸습니다.<br>
+    "2026"·"2027" 줄은 대본에 없는 말입니다. 대본을 읽고 이번에 새로 썼습니다.<br>
+    <a href="../">꼭두각시놀음 덜미 게임 하러 가기</a> · <a href="https://naver.me/5fdtS1AF">공연 예약 — 12.11(금) 19:30·12(토) 15:00 김희수아트센터 SPACE1, 무료</a>
+  </footer>
+</div>
+
+<div id="res"><div class="out">
+  <div class="pic"><span class="no" id="rno"></span><div id="rpic"></div></div>
+  <div class="txt">
+    <div class="nm" id="rnm"></div>
+    <div class="src" id="rsrc"></div>
+    <div class="row"><div class="yr">2026</div><div class="say" id="r26"></div></div>
+    <div class="row next"><div class="yr">2027</div><div class="say" id="r27"></div></div>
+    <div class="fine">점이 아니라 덕담입니다</div>
+    <div class="btns"><button id="save">그림으로 저장</button><button class="sub" id="again">다시 뽑기</button><button class="sub" id="all">스물넷 다 보기</button></div>
+  </div>
+</div></div>
+
+<script>
+const INK="#1a1714", RED="#d93a22", WOOD="#e0b98a", PALE="#f0dcc0", ROD="#8a5a2b";
+const S=`stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const L=(w=3)=>`stroke="${INK}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+
+/* 막대 인형 한 구. 아래에서 대가 올라온다(줄 없음). viewBox 200x250 기준, 중심 x=100 */
+function doll(o){
+  const sk=o.skin||WOOD, long=o.long, rx=long?31:37, ry=long?50:43, cy=long?70:74;
+  let g="";
+  // 대(막대)
+  g+=`<rect x="94" y="196" width="12" height="60" fill="${ROD}" ${S}/>`;
+  // 옷
+  const b=o.body||{};
+  if(b.t==="naked"){
+    g+=`<path d="M60 126 Q100 112 140 126 L150 172 L132 176 L128 150 L126 214 L74 214 L72 150 L68 176 L50 172Z" fill="${sk}" ${S}/>`;
+    g+=`<path d="M84 142 Q92 150 100 142 Q108 150 116 142 M100 150 L100 196 M88 170 L112 170 M88 186 L112 186" ${L(2.5)}/>`;
+  }else{
+    const c=b.c||"#f4efe4";
+    // 소매
+    g+=`<path d="M62 124 L22 168 L40 188 L74 158Z" fill="${c}" ${S}/><path d="M138 124 L178 168 L160 188 L126 158Z" fill="${c}" ${S}/>`;
+    if(b.cuff){g+=`<path d="M22 168 L40 188 L47 181 L29 160Z" fill="${b.cuff}" ${S}/><path d="M178 168 L160 188 L153 181 L171 160Z" fill="${b.cuff}" ${S}/>`;}
+    g+=`<circle cx="29" cy="182" r="7" fill="${sk}" ${S}/><circle cx="171" cy="182" r="7" fill="${sk}" ${S}/>`;
+    if(b.t==="jeogori"){
+      g+=`<path d="M64 158 L52 222 L148 222 L136 158Z" fill="${b.skirt}" ${S}/>`;
+      g+=`<path d="M70 176 L64 222 M86 172 L84 222 M114 172 L116 222 M130 176 L136 222" ${L(2)} opacity=".55"/>`;
+      g+=`<path d="M62 124 Q100 110 138 124 L138 166 L62 166Z" fill="${c}" ${S}/>`;
+      g+=`<path d="M82 118 L104 150 L122 118" ${L(3)}/><path d="M82 118 L104 150 L110 142 L90 116Z" fill="#fff" ${S}/>`;
+      g+=`<path d="M104 150 L96 194 L106 194 L110 152Z" fill="${b.go}" ${S}/><path d="M104 150 L120 180 L128 174 L110 146Z" fill="${b.go}" ${S}/>`;
+    }else{ // 도포·장삼
+      g+=`<path d="M62 124 Q100 110 138 124 L150 222 L50 222Z" fill="${c}" ${S}/>`;
+      g+=`<path d="M84 118 L102 160 L102 222 M120 118 L102 160" ${L(3)}/>`;
+      if(b.sash){g+=`<path d="M62 126 L134 190 L142 180 L74 120Z" fill="${b.sash}" ${S}/>`;}
+      if(b.belt){g+=`<rect x="58" y="164" width="86" height="10" fill="${b.belt}" ${S}/>`;}
+    }
+  }
+  // 목
+  g+=`<rect x="90" y="${cy+ry-6}" width="20" height="18" fill="${sk}" ${S}/>`;
+  // 뒷머리(얼굴 뒤)
+  const h=o.hair;
+  if(h==="wild") g+=`<path d="M58 78 L48 60 L60 56 L52 36 L68 38 L70 20 L86 30 L98 14 L110 30 L126 18 L130 38 L148 36 L140 56 L152 62 L142 78Z" fill="#f6f2ea" ${S}/>`;
+  if(h==="part"||h==="braid") g+=`<path d="M56 86 Q52 24 100 24 Q148 24 144 86 Q140 106 100 106 Q60 106 56 86Z" fill="${INK}"/>`;
+  if(h==="braid") g+=`<path d="M138 92 Q160 120 150 168" stroke="${INK}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M144 160 L134 196 L148 190 L158 198 L156 164Z" fill="${RED}" ${S}/>`;
+  // 귀
+  const er=o.ears==="big"?13:8;
+  g+=`<ellipse cx="${100-rx-2}" cy="${cy+2}" rx="${er*.7}" ry="${er}" fill="${sk}" ${S}/><ellipse cx="${100+rx+2}" cy="${cy+2}" rx="${er*.7}" ry="${er}" fill="${sk}" ${S}/>`;
+  // 얼굴
+  if(o.split){
+    g+=`<clipPath id="cp${o.id}"><ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>`;
+    g+=`<g clip-path="url(#cp${o.id})"><rect x="50" y="10" width="50" height="130" fill="#c8402c"/><rect x="100" y="10" width="50" height="130" fill="#f6f2ea"/></g>`;
+    g+=`<ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" ${S}/><path d="M100 ${cy-ry} L100 ${cy+ry}" ${L(2.5)}/>`;
+  }else g+=`<ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}" fill="${sk}" ${S}/>`;
+  // 앞머리
+  if(h==="part"||h==="braid") g+=`<path d="M${100-rx} ${cy-6} Q${100-rx+2} ${cy-ry-2} 100 ${cy-ry+6} Q${100+rx-2} ${cy-ry-2} ${100+rx} ${cy-6} Q${100+rx-14} ${cy-ry+12} 100 ${cy-ry+16} Q${100-rx+14} ${cy-ry+12} ${100-rx} ${cy-6}Z" fill="${INK}"/><path d="M100 ${cy-ry+4} L100 ${cy-ry+17}" stroke="${sk}" stroke-width="2.5"/>`;
+  if(h==="topknot") g+=`<path d="M${100-rx+4} ${cy-ry+16} Q100 ${cy-ry-12} ${100+rx-4} ${cy-ry+16} Q100 ${cy-ry+4} ${100-rx+4} ${cy-ry+16}Z" fill="${o.hc||INK}" ${S}/><ellipse cx="100" cy="${cy-ry-8}" rx="9" ry="13" fill="${o.hc||INK}" ${S}/>`;
+  if(h==="gat"){ g+=`<ellipse cx="100" cy="${cy-ry+10}" rx="66" ry="11" fill="${INK}"/><path d="M78 ${cy-ry+8} L82 ${cy-ry-44} L118 ${cy-ry-44} L122 ${cy-ry+8}Z" fill="${INK}"/><path d="M${100-rx+6} ${cy+ry-14} Q100 ${cy+ry+26} ${100+rx-6} ${cy+ry-14}" ${L(2)}/>`;}
+  if(h==="gulgeon") g+=`<path d="M${100-rx-4} ${cy-10} L${100-rx+4} ${cy-ry-30} L${100+rx-4} ${cy-ry-30} L${100+rx+4} ${cy-10} L${100+rx-6} ${cy-ry+18} L${100-rx+6} ${cy-ry+18}Z" fill="#d9c9a3" ${S}/><path d="M${100-rx+4} ${cy-ry-10} L${100+rx-4} ${cy-ry-10}" ${L(2.5)}/>`;
+  if(h==="cloth") g+=`<path d="M${100-rx-2} ${cy-8} Q${100-rx} ${cy-ry-10} 100 ${cy-ry-8} Q${100+rx} ${cy-ry-10} ${100+rx+2} ${cy-8} Q100 ${cy-ry+14} ${100-rx-2} ${cy-8}Z" fill="#f6f2ea" ${S}/><path d="M${100+rx} ${cy-14} L${100+rx+18} ${cy-2} L${100+rx+8} ${cy+10}Z" fill="#f6f2ea" ${S}/>`;
+  if(h==="child") g+=`<path d="M${100-rx+2} ${cy-10} Q100 ${cy-ry-14} ${100+rx-2} ${cy-10} Q100 ${cy-ry+8} ${100-rx+2} ${cy-10}Z" fill="${INK}"/><path d="M${100+rx-4} ${cy-12} Q${100+rx+22} ${cy+10} ${100+rx+12} ${cy+44}" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  // 눈썹
+  const ey=cy-4, br=o.brow||"flat";
+  if(br==="up") g+=`<path d="M72 ${ey-12} L92 ${ey-22} M108 ${ey-14} L130 ${ey-26}" ${L(5)}/>`;
+  else if(br==="white") g+=`<path d="M70 ${ey-16} Q80 ${ey-24} 92 ${ey-16} M108 ${ey-16} Q120 ${ey-24} 130 ${ey-16}" stroke="#f6f2ea" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 ${ey-16} Q80 ${ey-24} 92 ${ey-16} M108 ${ey-16} Q120 ${ey-24} 130 ${ey-16}" ${L(1.5)}/>`;
+  else g+=`<path d="M72 ${ey-17} Q82 ${ey-22} 92 ${ey-17} M108 ${ey-17} Q118 ${ey-22} 128 ${ey-17}" ${L(3.5)}/>`;
+  // 눈
+  const e=o.eyes||"big";
+  if(e==="closed") g+=`<path d="M72 ${ey} Q82 ${ey+7} 92 ${ey} M108 ${ey} Q118 ${ey+7} 128 ${ey}" ${L(3.5)}/>`;
+  else if(e==="uneven") g+=`<ellipse cx="82" cy="${ey}" rx="9" ry="6" fill="#fff" ${S}/><circle cx="82" cy="${ey}" r="3.5" fill="${INK}"/><ellipse cx="120" cy="${ey-5}" rx="7" ry="9" fill="#fff" ${S}/><circle cx="120" cy="${ey-4}" r="3.5" fill="${INK}"/>`;
+  else if(e==="bulge") g+=`<circle cx="80" cy="${ey}" r="14" fill="#fff" ${S}/><circle cx="82" cy="${ey+1}" r="5" fill="${INK}"/><circle cx="120" cy="${ey}" r="14" fill="#fff" ${S}/><circle cx="118" cy="${ey+1}" r="5" fill="${INK}"/>`;
+  else g+=`<ellipse cx="82" cy="${ey}" rx="9" ry="7" fill="#fff" ${S}/><circle cx="82" cy="${ey}" r="3.8" fill="${INK}"/><ellipse cx="118" cy="${ey}" rx="9" ry="7" fill="#fff" ${S}/><circle cx="118" cy="${ey}" r="3.8" fill="${INK}"/>`;
+  // 코
+  g+=`<path d="M100 ${ey+4} L95 ${ey+20} L104 ${ey+20}" ${L(2.5)}/>`;
+  // 점·연지
+  if(o.yeonji) g+=`<circle cx="100" cy="${ey-24}" r="4" fill="${RED}"/><circle cx="74" cy="${ey+18}" r="6.5" fill="${RED}" opacity=".85"/><circle cx="126" cy="${ey+18}" r="6.5" fill="${RED}" opacity=".85"/>`;
+  if(o.dots){ const P=[[70,-10,INK],[76,14,RED],[90,24,INK],[126,12,INK],[132,-8,RED],[112,26,RED],[100,-26,INK],[86,-30,RED],[118,-32,INK],[68,4,RED],[124,28,INK],[78,30,INK]];
+    P.forEach(p=>g+=`<circle cx="${p[0]}" cy="${ey+p[1]}" r="2.8" fill="${p[2]}"/>`);}
+  // 입
+  const my=cy+ry-16, m=o.mouth||"line";
+  if(m==="box") g+=`<rect x="88" y="${my-8}" width="24" height="13" fill="${RED}" ${S}/><path d="M88 ${my-1} L112 ${my-1}" ${L(2)}/>`;
+  else if(m==="smile") g+=`<path d="M86 ${my-4} Q100 ${my+8} 114 ${my-4}" ${L(3.5)}/>`;
+  else if(m==="red") g+=`<path d="M90 ${my-3} Q100 ${my+5} 110 ${my-3} Q100 ${my-7} 90 ${my-3}Z" fill="${RED}" ${S}/>`;
+  else if(m==="maw") g+=`<path d="M70 ${my-12} Q100 ${my+26} 130 ${my-12}Z" fill="${RED}" ${S}/><path d="M76 ${my-10} l6 9 l6 -9 l6 9 l6 -9 l6 9 l6 -9 l6 9 l6 -9" fill="#fff" ${S}/>`;
+  else g+=`<path d="M88 ${my-2} L112 ${my-2}" ${L(3.5)}/>`;
+  // 수염
+  const bd=o.beard;
+  if(bd==="long") g+=`<path d="M76 ${my-6} Q100 ${my-16} 124 ${my-6} L118 ${my+40} L108 ${my+64} L100 ${my+46} L92 ${my+66} L82 ${my+40}Z" fill="#f6f2ea" ${S}/><path d="M92 ${my+8} L94 ${my+40} M108 ${my+8} L106 ${my+40}" ${L(1.8)}/><path d="M90 ${my-2} L110 ${my-2}" ${L(3)}/>`;
+  if(bd==="vlong") g+=`<path d="M74 ${my-6} Q100 ${my-16} 126 ${my-6} L122 ${my+60} L110 ${my+112} L100 ${my+86} L90 ${my+114} L78 ${my+60}Z" fill="#f6f2ea" ${S}/><path d="M90 ${my+8} L92 ${my+70} M100 ${my+8} L100 ${my+70} M110 ${my+8} L108 ${my+70}" ${L(1.8)}/><path d="M90 ${my-2} L110 ${my-2}" ${L(3)}/>`;
+  if(bd==="grey") g+=`<path d="M80 ${my-4} Q100 ${my-12} 120 ${my-4} L112 ${my+30} L100 ${my+40} L88 ${my+30}Z" fill="#b9b4aa" ${S}/><path d="M90 ${my-1} L110 ${my-1}" ${L(3)}/>`;
+  if(bd==="goat") g+=`<path d="M82 ${my-8} Q92 ${my-14} 100 ${my-8} Q108 ${my-14} 118 ${my-8}" ${L(4)}/><path d="M96 ${my+4} L100 ${my+24} L104 ${my+4}Z" fill="${INK}" ${S}/>`;
+  if(bd==="must") g+=`<path d="M80 ${my-6} Q92 ${my-14} 100 ${my-8} Q108 ${my-14} 120 ${my-6}" ${L(4.5)}/>`;
+  // 손에 든 것
+  if(o.prop==="fan") g+=`<path d="M171 182 L150 138 Q176 122 198 142Z" fill="#f6f2ea" ${S}/><path d="M171 182 L164 132 M171 182 L180 130 M171 182 L192 136" ${L(1.6)}/>`;
+  if(o.prop==="staff") g+=`<path d="M29 120 L29 226" stroke="${ROD}" stroke-width="6" stroke-linecap="round"/>`;
+  return g;
+}
+function wrapDoll(o,tf){return `<g transform="${tf||''}">${doll(o)}</g>`;}
+
+/* 사람 아닌 것 */
+function isimi(){let g=`<path d="M100 256 L100 214 Q100 180 70 170 Q34 158 46 120 Q56 92 96 96" stroke="${INK}" stroke-width="50" fill="none" stroke-linecap="round"/><path d="M100 256 L100 214 Q100 180 70 170 Q34 158 46 120 Q56 92 96 96" stroke="#5e9a63" stroke-width="44" fill="none" stroke-linecap="round"/>`;
+  for(let i=0;i<9;i++){const pts=[[100,236],[100,212],[92,188],[72,172],[52,158],[44,136],[50,114],[66,100],[86,96]][i];g+=`<path d="M${pts[0]-12} ${pts[1]} q12 -12 24 0" stroke="#f3c93a" stroke-width="6" fill="none"/><path d="M${pts[0]-14} ${pts[1]+9} q14 -14 28 0" ${L(2.4)}/>`;}
+  g+=`<path d="M92 70 L160 62 Q182 74 178 96 L160 122 L96 122 Q78 96 92 70Z" fill="#c8402c" ${S}/><path d="M118 100 L176 96" ${L(3)}/><path d="M176 96 L196 88 M176 96 L196 104" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="84" r="10" fill="#f3c93a" ${S}/><circle cx="121" cy="84" r="4" fill="${INK}"/><path d="M124 104 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8" ${L(2.5)}/>`;
+  return g;}
+function bird(o){let g=`<rect x="94" y="170" width="12" height="90" fill="${ROD}" ${S}/>`;
+  if(o.tail) g+=`<path d="M62 150 L${o.tail==="long"?-6:22} ${o.tail==="long"?208:186} L${o.tail==="long"?10:32} ${o.tail==="long"?214:196} L76 164Z" fill="${o.tc}" ${S}/>`;
+  g+=`<path d="M56 150 Q60 96 112 100 Q150 104 150 140 Q146 182 96 180 Q64 178 56 150Z" fill="${o.c}" ${S}/>`;
+  g+=`<path d="M70 150 Q96 120 132 144 Q108 172 70 150Z" fill="${o.wing}" ${S}/><path d="M84 150 Q100 140 118 148 M90 158 Q102 152 114 156" ${L(2)}/>`;
+  g+=`<circle cx="142" cy="92" r="26" fill="${o.head||o.c}" ${S}/>`;
+  if(o.ring) g+=`<path d="M124 110 Q142 122 160 108" stroke="#fff" stroke-width="5" fill="none"/>`;
+  if(o.cheek) g+=`<circle cx="138" cy="94" r="12" fill="${RED}"/>`;
+  g+=`<circle cx="148" cy="86" r="6" fill="#fff" ${S}/><circle cx="149" cy="86" r="2.6" fill="${INK}"/>`;
+  g+= o.hook? `<path d="M164 86 L190 92 Q186 108 174 106 L162 100Z" fill="#f3c93a" ${S}/>` : `<path d="M164 84 L192 92 L164 102Z" fill="#f3c93a" ${S}/>`;
+  if(o.spots) [[84,128],[100,118],[118,122],[76,146],[120,166],[98,170]].forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="${INK}"/>`);
+  return g;}
+function drum(){return `<path d="M30 250 L30 200 Q100 176 170 200 L170 250Z" fill="#243a5e" ${S}/>
+  <path d="M52 110 Q100 96 148 110 L148 190 Q100 204 52 190Z" fill="#b8763a" ${S}/><ellipse cx="100" cy="110" rx="48" ry="15" fill="#f0e4c8" ${S}/>
+  <path d="M52 128 L148 150 M52 150 L148 128 M52 172 L148 190 M52 190 L148 172" ${L(2)}/>
+  <path d="M100 108 L164 40" stroke="${ROD}" stroke-width="8" stroke-linecap="round"/><circle cx="166" cy="38" r="9" fill="${ROD}" ${S}/>
+  <path d="M30 58 l12 -8 M26 82 l14 0 M34 34 l10 4" ${L(4)}/>`;}
+function hands(){return `<rect x="0" y="120" width="200" height="140" fill="#243a5e"/><path d="M0 120 L200 120" ${L(4)}/>
+  <path d="M0 150 L200 150 M0 200 L200 200" stroke="#f0e4c8" stroke-width="2" opacity=".35"/>
+  <rect x="93" y="20" width="14" height="220" fill="${ROD}" ${S}/>
+  <path d="M70 168 Q66 150 84 148 L118 148 Q134 150 132 168 L130 204 Q100 216 72 204Z" fill="${WOOD}" ${S}/>
+  <path d="M74 164 L128 164 M74 178 L128 178 M74 192 L128 192" ${L(2.5)}/>
+  <path d="M84 20 Q100 6 116 20" ${L(3)}/><path d="M62 96 l-14 -10 M138 96 l14 -10 M56 74 l-16 -2 M144 74 l16 -2" ${L(3.5)}/>`;}
+
+const W="#f4efe4";
+const D=[
+ {n:"朴僉知",k:"박첨지",pic:()=>doll({id:1,hair:"wild",beard:"long",brow:"white",ears:"big",body:{c:W},prop:"fan"}),
+  q:"“내가 놀래서 그랬나? 겁이 나서 그랬지.”",p:"26쪽. 이시미가 얼마나 크더냐니 “미꾸리 새끼만 하더라”고 한 다음",
+  a:"겁나는 일이 몇 번 있었습니다. 지나고 보니 미꾸리 새끼만 했습니다.",b:"명이 깁니다. 허리만 챙기세요."},
+ {n:"꼭두각시",k:"박첨지의 큰마누라",pic:()=>doll({id:2,hair:"braid",dots:1,eyes:"uneven",brow:"up",ears:"big",mouth:"box",body:{t:"jeogori",c:"#f1b8c0",go:RED,cuff:RED,skirt:"#27365f"}}),
+  q:"“이래봬도 내가 소리를 잘하거든?”",p:"23쪽",
+  a:"안 살 사람한테 안 산다고 말했습니다. 잘하셨습니다.",b:"소리 잘하는 사람은 어디 가서도 소리를 잘합니다."},
+ {n:"돌(덜)머리집",k:"용산 삼개에서 온 작은마누라",pic:()=>doll({id:3,hair:"part",yeonji:1,ears:"big",mouth:"red",body:{t:"jeogori",c:"#a8cf6a",go:"#2f5fc4",skirt:"#b5392b"}}),
+  q:"대본 내내 한마디도 하지 않습니다.",p:"3막. 대사 없음",
+  a:"말 안 하고 넘긴 날이 많았습니다. 그것도 일이었습니다.",b:"할 말이 생기면 하는 해. 안 생기면 안 해도 되는 해."},
+ {n:"홍동지",k:"박첨지의 조카, 일곱 동네 장사",pic:()=>doll({id:4,skin:"#c8402c",hair:"topknot",brow:"up",beard:"must",body:{t:"naked"}}),
+  q:"“아-따 됐다! 괜히 벌벌 떨었네.”",p:"36쪽",
+  a:"벌벌 떨면서도 결국 메고 갔습니다.",b:"그까짓 것 한 번 해보는 해. 없는 것 빼놓고 다 있습니다."},
+ {n:"산받이",k:"막 앞에 앉아 말을 받아 주는 사람",pic:drum,
+  q:"“인생이 불쌍하니 살려 놓고 봄세.”",p:"29쪽",
+  a:"남의 말을 끝까지 받아 준 한 해였습니다.",b:"이번엔 당신 말을 받아 줄 사람이 앞에 앉습니다."},
+ {n:"대잡이",k:"막 뒤에서 인형의 대를 잡는 사람",pic:hands,
+  q:"부채로 막을 툭툭 쳐서 놀이를 엽니다.",p:"4·5쪽",
+  a:"안 보이는 데서 다 들고 있었습니다.",b:"팔 내려도 되는 날이 옵니다. 그때도 판은 안 무너집니다."},
+ {n:"피조리Ⅰ",k:"박첨지의 딸",pic:()=>doll({id:7,hair:"part",yeonji:1,ears:"big",mouth:"red",body:{t:"jeogori",c:"#f1cf4a",go:RED,skirt:"#3f8f55"}}),
+  q:"“권반에 소리 배우러 갔다 왔지요.”",p:"20쪽",
+  a:"배우러 서울까지 다녀온 한 해였습니다.",b:"배운 소리 한마디 해 보라는 사람이 나타납니다."},
+ {n:"피조리Ⅱ",k:"박첨지의 며느리",pic:()=>doll({id:8,hair:"part",yeonji:1,ears:"big",mouth:"smile",body:{t:"jeogori",c:"#a9d3ea",go:"#2f5fc4",skirt:"#27365f"}}),
+  q:"“왜 안해요? 거미줄에 전보쳤잔아요.”",p:"21쪽",
+  a:"연락 못 한 사람이 있습니다. 괜찮습니다.",b:"거미줄로 친 전보도 닿는 해."},
+ {n:"상좌",k:"뒷절 상좌중 둘",pic:()=>wrapDoll({id:9,ears:"big",mouth:"smile",body:{c:"#9a9a98",sash:"#3f8f55"}},"translate(-34 0)")+wrapDoll({id:91,eyes:"closed",mouth:"smile",body:{c:"#9a9a98",sash:RED}},"translate(96 78) scale(.68)"),
+  q:"말은 한마디도 없고 춤만 춥니다.",p:"11~13쪽",
+  a:"말보다 몸이 먼저 간 한 해였습니다.",b:"말 안 해도 장단 맞는 사람을 만납니다."},
+ {n:"朴僉知손자",k:"박첨지 손자",pic:()=>wrapDoll({id:10,hair:"child",eyes:"big",mouth:"smile",body:{c:"#f1cf4a",belt:RED}},"translate(22 54) scale(.78)"),
+  q:"“내 나이가 금년에 여든 세-살.”",p:"19쪽. 할아버지는 열두 살이라고 합니다",
+  a:"나이 계산이 안 맞는 한 해였습니다.",b:"몇 살이든 하고 싶은 걸 하는 해."},
+ {n:"朴僉知 조카",k:"오조밭에 새 보러 나온 조카",pic:()=>doll({id:11,hair:"topknot",eyes:"bulge",mouth:"line",body:{c:"#a9d3ea"}}),
+  q:"산받이: “그놈 참 잘 생겼다. 눈알이 톡 튀어 나온 놈이.”",p:"20쪽",
+  a:"볼 것 못 볼 것 다 봤습니다.",b:"보고 싶은 것만 봐도 되는 해. 잘 생겼습니다."},
+ {n:"작은朴僉知",k:"박첨지 동생",pic:()=>wrapDoll({id:12,hair:"topknot",hc:"#b9b4aa",beard:"grey",body:{c:W}},"translate(14 34) scale(.86)"),
+  q:"“내가 朴僉知 동생 작은 朴僉知여.”",p:"24쪽",
+  a:"누구 동생, 누구 옆으로 불린 한 해였습니다.",b:"이름 앞에 '작은'이 떨어지는 해."},
+ {n:"귀팔이",k:"귀가 달랑달랑하는 사람",pic:()=>doll({id:13,skin:"#e39a55",hair:"topknot",ears:"big",beard:"goat",body:{c:"#2f5fc4"}}),
+  q:"“내가 바로 파리란 사람이여.”",p:"21쪽. 산받이: “귀가 달랑달랑하는 것이 귀팔이로구나”",
+  a:"듣기 싫은 말까지 다 들었습니다.",b:"좋은 소식이 그 귀에 제일 먼저 들어옵니다."},
+ {n:"홍백가",k:"앞은 붉고 뒤는 흰 두 얼굴",pic:()=>doll({id:14,long:1,split:1,hair:"topknot",mouth:"smile",body:{c:W}}),
+  q:"뒤로 휙 돌아서며 “내가 언제 술 먹었나?”",p:"22쪽",
+  a:"얼굴 두 개로 버틴 한 해. 둘 다 본인 얼굴입니다.",b:"돌아서도 반가운 얼굴만 만납니다."},
+ {n:"영노",k:"닥치는 대로 다 먹는 것",pic:()=>doll({id:15,skin:"#7fae8a",eyes:"bulge",brow:"up",mouth:"maw",body:{c:"#3f8f55"}}),
+  q:"“하늘도 먹고 땅도 먹고 기차 전차 마차 할 것 없이 다 먹는다.”",p:"23쪽",
+  a:"닥치는 대로 삼킨 한 해였습니다.",b:"잘 먹고 다닙니다. 체하지 않습니다."},
+ {n:"표생원",k:"해남 관머리에 사는 영감",pic:()=>doll({id:16,hair:"topknot",hc:"#f6f2ea",beard:"long",brow:"white",body:{c:W},prop:"staff"}),
+  q:"“바로 저- 해남 관머리에 사는 표생원이란 사람이요.”",p:"24쪽",
+  a:"해남 끝에서 여기까지, 먼 길을 왔습니다.",b:"찾던 사람을 만납니다. 그 사람도 찾고 있었습니다."},
+ {n:"동방삭",k:"삼천갑자 동방삭",pic:()=>wrapDoll({id:17,hair:"gat",beard:"vlong",brow:"white",eyes:"closed",body:{c:W}},"translate(12 26) scale(.88)"),
+  q:"“내가 바로 삼천갑자 동방삭이요.”",p:"24쪽",
+  a:"삼천갑자 가운데 한 해였습니다.",b:"다시 젊지는 못해도 다시 놀 수는 있습니다."},
+ {n:"묵대사",k:"눈 감고 다니는 대사",pic:()=>doll({id:18,hair:"cloth",eyes:"closed",beard:"must",body:{c:"#9a9a98",sash:RED}}),
+  q:"“소원성취 하십시요.”",p:"25쪽. 눈을 뜨고 축원을 올린 다음",
+  a:"눈 감고 지나간 날이 있었습니다.",b:"눈 떠 보면 좋은 사람들 사이입니다. 소원성취 하십시요."},
+ {n:"평안감사",k:"매 가지고 꿩 사냥 온 감사",pic:()=>wrapDoll({id:19,long:1,hair:"gat",beard:"goat",brow:"up",body:{c:"#27365f",belt:RED}},"translate(12 30) scale(.88)"),
+  q:"황주 동실령 고개에서 낮잠 자다 개미한테 물립니다.",p:"32쪽",
+  a:"큰일은 다 넘기고 개미만 한 일에 물렸습니다.",b:"개미는 피해 가고 꿩은 잡힙니다. 낮잠은 집에서."},
+ {n:"상제",k:"평안감사의 아들",pic:()=>doll({id:20,hair:"gulgeon",mouth:"smile",body:{c:"#d9c9a3"},prop:"staff"}),
+  q:"“작년에 왔던 각설이 죽지도 않고 또 왔네.”",p:"34쪽",
+  a:"죽지도 않고 여기까지 왔습니다.",b:"죽지도 않고 또 옵니다. 떠르르 하고."},
+ {n:"이시미",k:"용강 이시미",pic:isimi,
+  q:"나오는 족족 다 잡아먹습니다. 뱃속에 야광주가 있습니다.",p:"26~29쪽",
+  a:"오는 대로 다 받아 삼켰습니다.",b:"배부른 해. 속에 든 야광주는 본인 것입니다."},
+ {n:"청노새",k:"중국에서 날아온 새, 청조",pic:()=>bird({c:"#3b74c9",wing:"#27365f",tail:"short",tc:"#27365f"}),
+  q:"“우리 곳은 풍년 들었다고 양식 됫박이나 얻어 먹으러 나온다네.”",p:"19쪽. 박첨지의 말",
+  a:"양식 얻으러 멀리까지 다녔습니다.",b:"얻으러 안 다녀도 됩니다. 우리 곳이 풍년입니다."},
+ {n:"매",k:"평안감사의 매",pic:()=>bird({c:"#8a6a48",wing:"#5b4630",tail:"short",tc:"#5b4630",hook:1,spots:1}),
+  q:"“매를 가지고 꿩 사냥을 왔으나 몰이꾼이 없으니…”",p:"31쪽. 평안감사의 말",
+  a:"남이 시킨 사냥을 하느라 바빴습니다.",b:"올해는 날고 싶은 쪽으로 납니다."},
+ {n:"꿩",k:"매사냥에 쫓기는 꿩",pic:()=>bird({c:"#b5632c",wing:"#e0a53a",head:"#2f6b4f",ring:1,cheek:1,tail:"long",tc:"#b5632c",spots:1}),
+  q:"매사냥 거리에 나옵니다.",p:"30~31쪽",
+  a:"몰이꾼에 매까지, 쫓기느라 바빴습니다.",b:"푸드덕. 아무도 못 따라오는 데까지 갑니다."},
+];
+
+function svg(inner,bg){return `<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">${bg||''}${inner}</svg>`;}
+// 카드 뒷면: 인형극 막(쪽빛 천)과 그 위로 올라온 빈 대
+function back(i){return svg(`<path d="M0 62 L200 62" stroke="#f0e4c8" stroke-width="3"/><path d="M0 74 L200 74" stroke="#f0e4c8" stroke-width="1.5" opacity=".6"/>
+ <rect x="95" y="14" width="10" height="50" fill="${ROD}" stroke="#f0e4c8" stroke-width="2"/>
+ <text x="100" y="176" text-anchor="middle" font-family="Noto Serif KR,SerifK,serif" font-weight="900" font-size="84" fill="#f0e4c8">${String(i+1).padStart(2,"0")}</text>
+ <path d="M24 214 L176 214" stroke="${RED}" stroke-width="6"/>`);}
+
+const grid=document.getElementById("grid"), res=document.getElementById("res");
+const order=D.map((_,i)=>i).sort(()=>Math.random()-.5);   // 번호와 인물은 매번 섞인다
+order.forEach((di,slot)=>{const c=document.createElement("div");c.className="card";c.innerHTML=back(slot);c.onclick=()=>show(di,slot,c);grid.appendChild(c);});
+
+function fill(di,slot){const d=D[di];cur=di;
+  document.getElementById("rno").textContent=slot!=null?`${String(slot+1).padStart(2,"0")}번 카드`:"";
+  document.getElementById("rpic").innerHTML=svg(d.pic());
+  document.getElementById("rnm").innerHTML=`${d.n}<small>${d.k}</small>`;
+  document.getElementById("rsrc").innerHTML=`${d.q}<i>대본 ${d.p}</i>`;
+  document.getElementById("r26").textContent=d.a; document.getElementById("r27").textContent=d.b;}
+function show(di,slot,c){fill(di,slot);document.querySelectorAll(".card").forEach(x=>x.classList.add("done"));if(c)c.classList.add("me");res.classList.add("on");res.scrollTop=0;
+  const o=res.querySelector(".out");o.style.animation="none";o.offsetHeight;o.style.animation="";}
+document.getElementById("again").onclick=()=>{res.classList.remove("on");document.querySelectorAll(".card").forEach(x=>x.classList.remove("done","me"));};
+res.onclick=e=>{if(e.target===res)res.classList.remove("on");};
+
+// 결과 한 장을 그림(1080x1350)으로
+let cur=0;
+function wrapText(c,t,x,y,maxW,lh){let line="";for(const w of t.split(" ")){const tt=line?line+" "+w:w;if(c.measureText(tt).width>maxW&&line){c.fillText(line,x,y);y+=lh;line=w;}else line=tt;}c.fillText(line,x,y);return y+lh;}
+async function makeImage(di){const d=D[di],FS='"Noto Serif KR",SerifK,serif',FG='"Noto Sans KR",SansK,sans-serif';
+  try{await Promise.all([document.fonts.load('900 96px '+FS),document.fonts.load('600 38px '+FS),document.fonts.load('800 46px '+FS),document.fonts.load('900 40px '+FG),document.fonts.load('500 28px '+FG)]);}catch(e){}
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const c=cv.getContext("2d");
+  c.fillStyle="#efe6d6";c.fillRect(0,0,1080,1350);c.fillStyle="#e2d5bd";c.fillRect(0,0,1080,560);
+  const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" width="448" height="560">${d.pic()}</svg>`);await img.decode();
+  c.drawImage(img,316,0,448,560);
+  c.fillStyle=INK;c.fillRect(0,560,1080,8);c.lineWidth=16;c.strokeStyle=INK;c.strokeRect(8,8,1064,1334);
+  c.textBaseline="alphabetic";c.fillStyle=INK;c.font='900 96px '+FS;c.fillText(d.n,60,676);
+  c.font='600 27px '+FG;c.fillText(d.k,62,722);
+  c.fillRect(60,754,7,78);c.font='500 28px '+FG;let y=wrapText(c,d.q,84,784,930,40);
+  c.globalAlpha=.65;c.font='500 22px '+FG;c.fillText("대본 "+d.p.split(".")[0],84,y-6);c.globalAlpha=1;
+  y=Math.max(y+24,860);c.fillRect(60,y,960,3);
+  c.font='900 40px '+FG;c.fillText("2026",60,y+62);c.font='600 37px '+FS;let y2=wrapText(c,d.a,220,y+60,800,54);
+  y2+= -10;c.fillRect(60,y2,960,3);
+  c.fillStyle=RED;c.font='900 40px '+FG;c.fillText("2027",60,y2+68);c.fillStyle=INK;c.font='800 46px '+FS;wrapText(c,d.b,220,y2+68,800,64);
+  c.globalAlpha=.7;c.font='500 21px '+FG;c.fillText("꼭두각시놀음 스물넷의 덕담 · 점이 아니라 덕담입니다 · play.survivingtraditions.com/card",60,1308);c.globalAlpha=1;
+  return cv;}
+document.getElementById("save").onclick=async()=>{const cv=await makeImage(cur);cv.toBlob(async b=>{const f=new File([b],"덕담카드_"+D[cur].k.replace(/[ ,]/g,"")+".png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return;}catch(e){}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click();},"image/png");};
+// 스물넷 다 보기(확인용 겸 도감)
+function gallery(){res.classList.remove("on");grid.innerHTML="";grid.style.gridTemplateColumns="repeat(6,1fr)";
+  D.forEach((d,i)=>{const c=document.createElement("div");c.className="card";c.style.background="#e2d5bd";
+    c.innerHTML=svg(d.pic())+`<div style="position:absolute;left:0;right:0;bottom:0;background:${INK};color:#efe6d6;font-family:'Noto Sans KR',SansK,sans-serif;font-weight:700;font-size:13px;text-align:center;padding:3px 0">${d.n}</div>`;
+    c.onclick=()=>{fill(i,null);res.classList.add("on");};grid.appendChild(c);});}
+document.getElementById("all").onclick=gallery;
+const h=location.hash;
+if(h.startsWith("#shot=")){makeImage(+h.slice(6)).then(cv=>{document.body.innerHTML="";cv.style.width="100%";document.body.appendChild(cv);});}
+else if(h==="#all")gallery(); else if(h.startsWith("#pick=")){const n=+h.slice(6);show(n,order.indexOf(n),grid.children[order.indexOf(n)]);}
+</script>
+</body>
+</html>
