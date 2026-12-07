@@ -54,6 +54,23 @@ footer{font-family:"Noto Sans KR",SansK,sans-serif;font-size:12.5px;line-height:
 .btns{display:flex;gap:10px;margin-top:16px}
 button{font-family:"Noto Sans KR",SansK,sans-serif;font-weight:800;font-size:16px;padding:13px 10px;border:3px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;flex:1}
 button.sub{background:transparent;color:var(--ink)}
+/* v4: 대본 한마디가 큰 글씨, 2026·2027 줄은 풀이 */
+.pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;mix-blend-mode:multiply}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.src{font-family:"Noto Serif KR",SerifK,serif;font-size:28px;font-weight:800;line-height:1.42;letter-spacing:-.02em;border-left:7px solid var(--red);padding-left:14px;margin:18px 0 16px;word-break:keep-all}
+.src i{font-family:"Noto Sans KR",SansK,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0;opacity:.72;display:block;margin-top:8px;line-height:1.55}
+.row{grid-template-columns:50px 1fr;gap:12px;padding:9px 0}
+.yr{font-size:16px;line-height:1.5}
+.say{font-size:16px;font-weight:600}
+.row.next .say{font-size:17px;font-weight:700}
+@media(max-width:560px){.src{font-size:23px}.say{font-size:15px}.row.next .say{font-size:16px}.yr{font-size:15px}.row{grid-template-columns:46px 1fr}}
+/* v6: 뽑은 뒤에도 되돌아갈 수 있게 */
+.card.me{pointer-events:auto;cursor:pointer}
+#bar{display:none;gap:10px;margin:0 0 16px}
+#bar.on{display:flex}
+#bar button{font-size:15px;padding:11px 8px}
+#cls{position:sticky;top:0;float:right;z-index:2;flex:none;width:46px;height:46px;padding:0;font-size:26px;line-height:1;margin:-4px -4px 0 0}
+.out{position:relative}
 </style>
 </head>
 <body>
@@ -63,15 +80,17 @@ button.sub{background:transparent;color:var(--ink)}
     <div class="side">꼭두각시놀음에 나오는<br>스물넷이 한마디씩 합니다</div>
   </header>
   <div class="how"><span>한 장만 고르세요. 누가 나올지는 뒤집어 봐야 압니다.</span><span>점이 아닙니다. 덕담입니다. 나쁜 말은 한 장도 없습니다.</span></div>
+  <div id="bar"><button id="reopen">내가 뽑은 카드 다시 보기</button><button class="sub" id="redo">다시 뽑기</button></div>
   <div class="grid" id="grid"></div>
   <footer>
-    인물 이름과 근거 한 줄은 2002 꼭두각시 인형극 대본(구술 박용태, 정리 조문식)의 표기와 쪽수를 따랐습니다. 인형 그림은 진열장 사진을 보고 도형으로 옮긴 것입니다. 사진이 없는 인물은 대본만 보고 그렸습니다.<br>
+    큰 글씨 한마디는 2002 꼭두각시 인형극 대본(구술 박용태, 정리 조문식)에 적힌 말 그대로이고, 인물 이름과 쪽수도 대본을 따랐습니다. 대본에 넣기도 하고 빼기도 한다고 표시된 말은 한 갈래로 읽었습니다.<br>
     "2026"·"2027" 줄은 대본에 없는 말입니다. 대본을 읽고 이번에 새로 썼습니다.<br>
     <a href="../">꼭두각시놀음 덜미 게임 하러 가기</a> · <a href="https://naver.me/5fdtS1AF">공연 예약 — 12.11(금) 19:30·12(토) 15:00 김희수아트센터 SPACE1, 무료</a>
   </footer>
 </div>
 
 <div id="res"><div class="out">
+  <button id="cls" aria-label="닫기">×</button>
   <div class="pic"><span class="no" id="rno"></span><div id="rpic"></div></div>
   <div class="txt">
     <div class="nm" id="rnm"></div>
@@ -210,79 +229,82 @@ function hands(){return `<rect x="0" y="120" width="200" height="140" fill="#243
 const W="#f4efe4";
 const D=[
  {n:"朴僉知",k:"박첨지",pic:()=>doll({id:1,hair:"wild",beard:"long",brow:"white",ears:"big",body:{c:W},prop:"fan"}),
-  q:"“내가 놀래서 그랬나? 겁이 나서 그랬지.”",p:"26쪽. 이시미가 얼마나 크더냐니 “미꾸리 새끼만 하더라”고 한 다음",
+  im:"assets/c_bak.jpg",q:"“겉은 늙었어도 마음조차 늙을 수가 있겠는가?”",p:"10쪽",
   a:"겁나는 일이 몇 번 있었습니다. 지나고 보니 미꾸리 새끼만 했습니다.",b:"명이 깁니다. 허리만 챙기세요."},
  {n:"꼭두각시",k:"박첨지의 큰마누라",pic:()=>doll({id:2,hair:"braid",dots:1,eyes:"uneven",brow:"up",ears:"big",mouth:"box",body:{t:"jeogori",c:"#f1b8c0",go:RED,cuff:RED,skirt:"#27365f"}}),
-  q:"“이래봬도 내가 소리를 잘하거든?”",p:"23쪽",
+  im:"assets/c_kkok.jpg",q:"“오복보다야 육복이 더 많지요?”",p:"15쪽",
   a:"안 살 사람한테 안 산다고 말했습니다. 잘하셨습니다.",b:"소리 잘하는 사람은 어디 가서도 소리를 잘합니다."},
  {n:"돌(덜)머리집",k:"용산 삼개에서 온 작은마누라",pic:()=>doll({id:3,hair:"part",yeonji:1,ears:"big",mouth:"red",body:{t:"jeogori",c:"#a8cf6a",go:"#2f5fc4",skirt:"#b5392b"}}),
-  q:"대본 내내 한마디도 하지 않습니다.",p:"3막. 대사 없음",
+  im:"assets/c_deol.jpg",q:"“너 없으면 내 못살지.”",p:"17쪽. 박첨지가 덜머리집에게 하는 말. 덜머리집은 대본 내내 말이 없습니다",
   a:"말 안 하고 넘긴 날이 많았습니다. 그것도 일이었습니다.",b:"할 말이 생기면 하는 해. 안 생기면 안 해도 되는 해."},
  {n:"홍동지",k:"박첨지의 조카, 일곱 동네 장사",pic:()=>doll({id:4,skin:"#c8402c",hair:"topknot",brow:"up",beard:"must",body:{t:"naked"}}),
-  q:"“아-따 됐다! 괜히 벌벌 떨었네.”",p:"36쪽",
+  im:"assets/c_hong.jpg",q:"“그까짓 것 한 번 해보리다.”",p:"36쪽",
   a:"벌벌 떨면서도 결국 메고 갔습니다.",b:"그까짓 것 한 번 해보는 해. 없는 것 빼놓고 다 있습니다."},
  {n:"산받이",k:"막 앞에 앉아 말을 받아 주는 사람",pic:drum,
-  q:"“인생이 불쌍하니 살려 놓고 봄세.”",p:"29쪽",
+  im:"assets/c_sanbaji.jpg",q:"“이곳은 신선하고, 여기에 오신 분들은 모두 좋은 사람만 모인 곳이니 눈을 한 번 떠 보십시오.”",p:"25쪽",
   a:"남의 말을 끝까지 받아 준 한 해였습니다.",b:"이번엔 당신 말을 받아 줄 사람이 앞에 앉습니다."},
  {n:"대잡이",k:"막 뒤에서 인형의 대를 잡는 사람",pic:hands,
-  q:"부채로 막을 툭툭 쳐서 놀이를 엽니다.",p:"4·5쪽",
+  im:"assets/c_daejabi.jpg",q:"“아-따 아닌 밤중 가운데 사람 많--이 모였구나.”",p:"6쪽. 놀이를 여는 첫 말",
   a:"안 보이는 데서 다 들고 있었습니다.",b:"팔 내려도 되는 날이 옵니다. 그때도 판은 안 무너집니다."},
  {n:"피조리Ⅰ",k:"박첨지의 딸",pic:()=>doll({id:7,hair:"part",yeonji:1,ears:"big",mouth:"red",body:{t:"jeogori",c:"#f1cf4a",go:RED,skirt:"#3f8f55"}}),
-  q:"“권반에 소리 배우러 갔다 왔지요.”",p:"20쪽",
+  im:"assets/c_pijori1.jpg",q:"“동-지섯다-알 꽃본 듯이 날좀- 보-소”",p:"20쪽. 권반에서 배워 온 소리",
   a:"배우러 서울까지 다녀온 한 해였습니다.",b:"배운 소리 한마디 해 보라는 사람이 나타납니다."},
  {n:"피조리Ⅱ",k:"박첨지의 며느리",pic:()=>doll({id:8,hair:"part",yeonji:1,ears:"big",mouth:"smile",body:{t:"jeogori",c:"#a9d3ea",go:"#2f5fc4",skirt:"#27365f"}}),
-  q:"“왜 안해요? 거미줄에 전보쳤잔아요.”",p:"21쪽",
+  im:"assets/t_07.jpg",q:"“정든님이 오시는데에 인- 사를 못-해- 행주치마- 입에 물고- 입만 빵끗-”",p:"21쪽",
   a:"연락 못 한 사람이 있습니다. 괜찮습니다.",b:"거미줄로 친 전보도 닿는 해."},
  {n:"상좌",k:"뒷절 상좌중 둘",pic:()=>wrapDoll({id:9,ears:"big",mouth:"smile",body:{c:"#9a9a98",sash:"#3f8f55"}},"translate(-34 0)")+wrapDoll({id:91,eyes:"closed",mouth:"smile",body:{c:"#9a9a98",sash:RED}},"translate(96 78) scale(.68)"),
-  q:"말은 한마디도 없고 춤만 춥니다.",p:"11~13쪽",
+  im:"assets/t_08.jpg",q:"“이 절에다가 시주를 하면 부귀공명을 하시련마는”",p:"38쪽. 상좌 둘이 절을 짓는 동안 대잡이들이 부르는 소리. 상좌는 말이 없습니다",
   a:"말보다 몸이 먼저 간 한 해였습니다.",b:"말 안 해도 장단 맞는 사람을 만납니다."},
  {n:"朴僉知손자",k:"박첨지 손자",pic:()=>wrapDoll({id:10,hair:"child",eyes:"big",mouth:"smile",body:{c:"#f1cf4a",belt:RED}},"translate(22 54) scale(.78)"),
-  q:"“내 나이가 금년에 여든 세-살.”",p:"19쪽. 할아버지는 열두 살이라고 합니다",
+  im:"assets/t_09.jpg",q:"“내 나이가 금년에 여든 세-살.”",p:"19쪽. 할아버지는 열두 살이라고 합니다",
   a:"나이 계산이 안 맞는 한 해였습니다.",b:"몇 살이든 하고 싶은 걸 하는 해."},
  {n:"朴僉知 조카",k:"오조밭에 새 보러 나온 조카",pic:()=>doll({id:11,hair:"topknot",eyes:"bulge",mouth:"line",body:{c:"#a9d3ea"}}),
-  q:"산받이: “그놈 참 잘 생겼다. 눈알이 톡 튀어 나온 놈이.”",p:"20쪽",
+  im:"assets/t_10.jpg",q:"산받이: “그놈 참 잘 생겼다. 눈알이 톡 튀어 나온 놈이.”",p:"20쪽",
   a:"볼 것 못 볼 것 다 봤습니다.",b:"보고 싶은 것만 봐도 되는 해. 잘 생겼습니다."},
  {n:"작은朴僉知",k:"박첨지 동생",pic:()=>wrapDoll({id:12,hair:"topknot",hc:"#b9b4aa",beard:"grey",body:{c:W}},"translate(14 34) scale(.86)"),
-  q:"“내가 朴僉知 동생 작은 朴僉知여.”",p:"24쪽",
+  im:"assets/t_11.jpg",q:"“내가 朴僉知 동생 작은 朴僉知여.”",p:"24쪽",
   a:"누구 동생, 누구 옆으로 불린 한 해였습니다.",b:"이름 앞에 '작은'이 떨어지는 해."},
  {n:"귀팔이",k:"귀가 달랑달랑하는 사람",pic:()=>doll({id:13,skin:"#e39a55",hair:"topknot",ears:"big",beard:"goat",body:{c:"#2f5fc4"}}),
-  q:"“내가 바로 파리란 사람이여.”",p:"21쪽. 산받이: “귀가 달랑달랑하는 것이 귀팔이로구나”",
+  im:"assets/t_12.jpg",q:"“내가 바로 파리란 사람이여.”",p:"21쪽. 산받이: “귀가 달랑달랑하는 것이 귀팔이로구나”",
   a:"듣기 싫은 말까지 다 들었습니다.",b:"좋은 소식이 그 귀에 제일 먼저 들어옵니다."},
  {n:"홍백가",k:"앞은 붉고 뒤는 흰 두 얼굴",pic:()=>doll({id:14,long:1,split:1,hair:"topknot",mouth:"smile",body:{c:W}}),
-  q:"뒤로 휙 돌아서며 “내가 언제 술 먹었나?”",p:"22쪽",
+  im:"assets/c_hongbaek.jpg",q:"“수상선타고서 에루화 뱃놀이 가잔-다아하.”",p:"22쪽",
   a:"얼굴 두 개로 버틴 한 해. 둘 다 본인 얼굴입니다.",b:"돌아서도 반가운 얼굴만 만납니다."},
  {n:"영노",k:"닥치는 대로 다 먹는 것",pic:()=>doll({id:15,skin:"#7fae8a",eyes:"bulge",brow:"up",mouth:"maw",body:{c:"#3f8f55"}}),
-  q:"“하늘도 먹고 땅도 먹고 기차 전차 마차 할 것 없이 다 먹는다.”",p:"23쪽",
+  im:"assets/t_14.jpg",q:"“당신도 먹고 장고도 먹고 꽹매기도 먹고 하늘도 먹고 땅도 먹고 기차 전차 마차 할 것 없이 무엇이든 닥치는대로 다 먹는다.”",p:"23쪽",
   a:"닥치는 대로 삼킨 한 해였습니다.",b:"잘 먹고 다닙니다. 체하지 않습니다."},
  {n:"표생원",k:"해남 관머리에 사는 영감",pic:()=>doll({id:16,hair:"topknot",hc:"#f6f2ea",beard:"long",brow:"white",body:{c:W},prop:"staff"}),
-  q:"“바로 저- 해남 관머리에 사는 표생원이란 사람이요.”",p:"24쪽",
+  im:"assets/t_15.jpg",q:"“우리 친구 박영감네 오조밭에 새가 많다기에 새 좀 쫒으러 나왔지.”",p:"24쪽",
   a:"해남 끝에서 여기까지, 먼 길을 왔습니다.",b:"찾던 사람을 만납니다. 그 사람도 찾고 있었습니다."},
  {n:"동방삭",k:"삼천갑자 동방삭",pic:()=>wrapDoll({id:17,hair:"gat",beard:"vlong",brow:"white",eyes:"closed",body:{c:W}},"translate(12 26) scale(.88)"),
-  q:"“내가 바로 삼천갑자 동방삭이요.”",p:"24쪽",
+  im:"assets/t_16.jpg",q:"“내가 바로 삼천갑자 동방삭이요.”",p:"24쪽",
   a:"삼천갑자 가운데 한 해였습니다.",b:"다시 젊지는 못해도 다시 놀 수는 있습니다."},
  {n:"묵대사",k:"눈 감고 다니는 대사",pic:()=>doll({id:18,hair:"cloth",eyes:"closed",beard:"must",body:{c:"#9a9a98",sash:RED}}),
-  q:"“소원성취 하십시요.”",p:"25쪽. 눈을 뜨고 축원을 올린 다음",
+  im:"assets/c_muk.jpg",q:"“소원성취 하십시요.”",p:"25쪽. 눈을 뜨고 축원을 올린 다음",
   a:"눈 감고 지나간 날이 있었습니다.",b:"눈 떠 보면 좋은 사람들 사이입니다. 소원성취 하십시요."},
  {n:"평안감사",k:"매 가지고 꿩 사냥 온 감사",pic:()=>wrapDoll({id:19,long:1,hair:"gat",beard:"goat",brow:"up",body:{c:"#27365f",belt:RED}},"translate(12 30) scale(.88)"),
-  q:"황주 동실령 고개에서 낮잠 자다 개미한테 물립니다.",p:"32쪽",
+  im:"assets/t_18.jpg",q:"“그럼 네 재주껏 튀겨 봐라.”",p:"31쪽. 홍동지에게 꿩몰이를 맡기는 말",
   a:"큰일은 다 넘기고 개미만 한 일에 물렸습니다.",b:"개미는 피해 가고 꿩은 잡힙니다. 낮잠은 집에서."},
  {n:"상제",k:"평안감사의 아들",pic:()=>doll({id:20,hair:"gulgeon",mouth:"smile",body:{c:"#d9c9a3"},prop:"staff"}),
-  q:"“작년에 왔던 각설이 죽지도 않고 또 왔네.”",p:"34쪽",
+  im:"assets/t_19.jpg",q:"“작년에 왔던 각설이 죽지도 않고 또 왔네.”",p:"34쪽",
   a:"죽지도 않고 여기까지 왔습니다.",b:"죽지도 않고 또 옵니다. 떠르르 하고."},
  {n:"이시미",k:"용강 이시미",pic:isimi,
-  q:"나오는 족족 다 잡아먹습니다. 뱃속에 야광주가 있습니다.",p:"26~29쪽",
+  im:"assets/t_20.jpg",q:"“안잡아 먹힌 것도 다행이다.”",p:"23쪽. 산받이의 말. 이시미는 말이 없습니다",
   a:"오는 대로 다 받아 삼켰습니다.",b:"배부른 해. 속에 든 야광주는 본인 것입니다."},
  {n:"청노새",k:"중국에서 날아온 새, 청조",pic:()=>bird({c:"#3b74c9",wing:"#27365f",tail:"short",tc:"#27365f"}),
-  q:"“우리 곳은 풍년 들었다고 양식 됫박이나 얻어 먹으러 나온다네.”",p:"19쪽. 박첨지의 말",
+  im:"assets/t_21.jpg",q:"“저의 곳은 흉년들고 우리 곳은 풍년 들었다고 양식 됫박이나 얻어 먹으러 나온다네.”",p:"19쪽. 박첨지의 말",
   a:"양식 얻으러 멀리까지 다녔습니다.",b:"얻으러 안 다녀도 됩니다. 우리 곳이 풍년입니다."},
  {n:"매",k:"평안감사의 매",pic:()=>bird({c:"#8a6a48",wing:"#5b4630",tail:"short",tc:"#5b4630",hook:1,spots:1}),
-  q:"“매를 가지고 꿩 사냥을 왔으나 몰이꾼이 없으니…”",p:"31쪽. 평안감사의 말",
+  im:"assets/t_22.jpg",q:"“자네가 몰이꾼일랑 잘 사줘서 꿩은 많이 잡았는데…”",p:"32쪽. 평안감사의 말",
   a:"남이 시킨 사냥을 하느라 바빴습니다.",b:"올해는 날고 싶은 쪽으로 납니다."},
  {n:"꿩",k:"매사냥에 쫓기는 꿩",pic:()=>bird({c:"#b5632c",wing:"#e0a53a",head:"#2f6b4f",ring:1,cheek:1,tail:"long",tc:"#b5632c",spots:1}),
-  q:"매사냥 거리에 나옵니다.",p:"30~31쪽",
+  im:"assets/t_23.jpg",q:"“감-사 감사-가 꿩사녕”",p:"30쪽. 대잡이와 산받이가 주고받는 소리",
   a:"몰이꾼에 매까지, 쫓기느라 바빴습니다.",b:"푸드덕. 아무도 못 따라오는 데까지 갑니다."},
 ];
 
+function tp(d){const fs=Math.min(52,Math.floor(160/d.n.length));
+  return `<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><rect x="94" y="150" width="12" height="106" fill="${ROD}" ${S}/><rect x="14" y="58" width="172" height="98" fill="#efe6d6" ${S}/><text x="100" y="${107+fs*.36}" text-anchor="middle" font-family="Noto Serif KR,SerifK,serif" font-weight="900" font-size="${fs}" fill="${INK}">${d.n}</text></svg>`;}
+function picH(d){return d.im?`<img src="${d.im}" alt="${d.k}">`:tp(d);}
 function svg(inner,bg){return `<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">${bg||''}${inner}</svg>`;}
 // 카드 뒷면: 인형극 막(쪽빛 천)과 그 위로 올라온 빈 대
 function back(i){return svg(`<path d="M0 62 L200 62" stroke="#f0e4c8" stroke-width="3"/><path d="M0 74 L200 74" stroke="#f0e4c8" stroke-width="1.5" opacity=".6"/>
@@ -292,47 +314,67 @@ function back(i){return svg(`<path d="M0 62 L200 62" stroke="#f0e4c8" stroke-wid
 
 const grid=document.getElementById("grid"), res=document.getElementById("res");
 const order=D.map((_,i)=>i).sort(()=>Math.random()-.5);   // 번호와 인물은 매번 섞인다
-order.forEach((di,slot)=>{const c=document.createElement("div");c.className="card";c.innerHTML=back(slot);c.onclick=()=>show(di,slot,c);grid.appendChild(c);});
+let picked=null, inGallery=false;   // picked: 내가 뽑은 자리(slot)
+const bar=document.getElementById("bar"), bReopen=document.getElementById("reopen"), bRedo=document.getElementById("redo");
+function deal(){inGallery=false;grid.innerHTML="";grid.style.gridTemplateColumns="";
+  order.forEach((di,slot)=>{const c=document.createElement("div");c.className="card";c.innerHTML=back(slot);c.onclick=()=>show(di,slot,c);grid.appendChild(c);});
+  if(picked!=null){[...grid.children].forEach(x=>x.classList.add("done"));grid.children[picked].classList.add("me");}
+  setBar();}
+function setBar(){bar.classList.toggle("on",picked!=null||inGallery);
+  bReopen.style.display=picked!=null?"":"none";
+  bRedo.textContent=inGallery?(picked!=null?"뽑기 화면으로":"카드 뽑으러 가기"):"다시 뽑기";}
+function openRes(){res.classList.add("on");res.scrollTop=0;try{if(!(history.state&&history.state.res))history.pushState({res:1},"");}catch(e){}}
+function closeRes(){res.classList.remove("on");try{if(history.state&&history.state.res)history.back();}catch(e){}}
+addEventListener("popstate",()=>res.classList.remove("on"));
+addEventListener("keydown",e=>{if(e.key==="Escape")closeRes();});
+deal();
 
 function fill(di,slot){const d=D[di];cur=di;
   document.getElementById("rno").textContent=slot!=null?`${String(slot+1).padStart(2,"0")}번 카드`:"";
-  document.getElementById("rpic").innerHTML=svg(d.pic());
+  document.getElementById("rpic").innerHTML=picH(d);
   document.getElementById("rnm").innerHTML=`${d.n}<small>${d.k}</small>`;
   document.getElementById("rsrc").innerHTML=`${d.q}<i>대본 ${d.p}</i>`;
   document.getElementById("r26").textContent=d.a; document.getElementById("r27").textContent=d.b;}
-function show(di,slot,c){fill(di,slot);document.querySelectorAll(".card").forEach(x=>x.classList.add("done"));if(c)c.classList.add("me");res.classList.add("on");res.scrollTop=0;
+function show(di,slot,c){fill(di,slot);picked=slot;document.querySelectorAll(".card").forEach(x=>x.classList.add("done"));if(c)c.classList.add("me");setBar();openRes();
   const o=res.querySelector(".out");o.style.animation="none";o.offsetHeight;o.style.animation="";}
-document.getElementById("again").onclick=()=>{res.classList.remove("on");document.querySelectorAll(".card").forEach(x=>x.classList.remove("done","me"));};
-res.onclick=e=>{if(e.target===res)res.classList.remove("on");};
+function redo(){closeRes();picked=null;deal();scrollTo({top:0,behavior:"smooth"});}
+document.getElementById("again").onclick=redo;
+bRedo.onclick=()=>{if(inGallery)deal();else redo();};
+bReopen.onclick=()=>{if(picked!=null){fill(order[picked],picked);openRes();}};
+document.getElementById("cls").onclick=closeRes;
+res.onclick=e=>{if(e.target===res)closeRes();};
 
 // 결과 한 장을 그림(1080x1350)으로
 let cur=0;
 function wrapText(c,t,x,y,maxW,lh){let line="";for(const w of t.split(" ")){const tt=line?line+" "+w:w;if(c.measureText(tt).width>maxW&&line){c.fillText(line,x,y);y+=lh;line=w;}else line=tt;}c.fillText(line,x,y);return y+lh;}
 async function makeImage(di){const d=D[di],FS='"Noto Serif KR",SerifK,serif',FG='"Noto Sans KR",SansK,sans-serif';
-  try{await Promise.all([document.fonts.load('900 96px '+FS),document.fonts.load('600 38px '+FS),document.fonts.load('800 46px '+FS),document.fonts.load('900 40px '+FG),document.fonts.load('500 28px '+FG)]);}catch(e){}
+  try{await Promise.all([document.fonts.load('900 96px '+FS),document.fonts.load('600 28px '+FS),document.fonts.load('700 30px '+FS),document.fonts.load('800 54px '+FS),document.fonts.load('900 40px '+FG),document.fonts.load('500 28px '+FG)]);}catch(e){}
   const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const c=cv.getContext("2d");
   c.fillStyle="#efe6d6";c.fillRect(0,0,1080,1350);c.fillStyle="#e2d5bd";c.fillRect(0,0,1080,560);
-  const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" width="448" height="560">${d.pic()}</svg>`);await img.decode();
-  c.drawImage(img,316,0,448,560);
+  if(d.im){const img=new Image();img.src=d.im;await img.decode();c.globalCompositeOperation="multiply";c.drawImage(img,316,0,448,560);c.globalCompositeOperation="source-over";}
+  else{c.lineWidth=6;c.strokeStyle=INK;c.fillStyle=ROD;c.fillRect(527,340,26,220);c.strokeRect(527,340,26,220);c.fillStyle="#efe6d6";c.fillRect(348,130,384,218);c.strokeRect(348,130,384,218);
+    c.fillStyle=INK;const fs=Math.min(116,Math.floor(356/d.n.length));c.font='900 '+fs+'px '+FS;c.textAlign="center";c.fillText(d.n,540,239+fs*.36);c.textAlign="left";}
   c.fillStyle=INK;c.fillRect(0,560,1080,8);c.lineWidth=16;c.strokeStyle=INK;c.strokeRect(8,8,1064,1334);
   c.textBaseline="alphabetic";c.fillStyle=INK;c.font='900 96px '+FS;c.fillText(d.n,60,676);
   c.font='600 27px '+FG;c.fillText(d.k,62,722);
-  c.fillRect(60,754,7,78);c.font='500 28px '+FG;let y=wrapText(c,d.q,84,784,930,40);
-  c.globalAlpha=.65;c.font='500 22px '+FG;c.fillText("대본 "+d.p.split(".")[0],84,y-6);c.globalAlpha=1;
-  y=Math.max(y+24,860);c.fillRect(60,y,960,3);
-  c.font='900 40px '+FG;c.fillText("2026",60,y+62);c.font='600 37px '+FS;let y2=wrapText(c,d.a,220,y+60,800,54);
-  y2+= -10;c.fillRect(60,y2,960,3);
-  c.fillStyle=RED;c.font='900 40px '+FG;c.fillText("2027",60,y2+68);c.fillStyle=INK;c.font='800 46px '+FS;wrapText(c,d.b,220,y2+68,800,64);
+  const big=d.q.length<=26, qs=big?54:40, ql=big?74:56;
+  c.font='800 '+qs+'px '+FS;let y=wrapText(c,d.q,92,812,910,ql);
+  c.fillStyle=RED;c.fillRect(60,812-qs+6,10,y-ql-(812-qs+6)+16);c.fillStyle=INK;
+  c.globalAlpha=.65;c.font='500 23px '+FG;y=wrapText(c,"대본 "+d.p,92,y-ql+48,910,32);c.globalAlpha=1;
+  y+=-6;c.fillRect(60,y,960,3);
+  c.font='900 27px '+FG;c.fillText("2026",60,y+46);c.font='600 28px '+FS;let y2=wrapText(c,d.a,170,y+46,850,40);
+  y2+= -14;c.fillRect(60,y2,960,3);
+  c.fillStyle=RED;c.font='900 27px '+FG;c.fillText("2027",60,y2+46);c.fillStyle=INK;c.font='700 30px '+FS;wrapText(c,d.b,170,y2+46,850,42);
   c.globalAlpha=.7;c.font='500 21px '+FG;c.fillText("꼭두각시놀음 스물넷의 덕담 · 점이 아니라 덕담입니다 · play.survivingtraditions.com/card",60,1308);c.globalAlpha=1;
   return cv;}
 document.getElementById("save").onclick=async()=>{const cv=await makeImage(cur);cv.toBlob(async b=>{const f=new File([b],"덕담카드_"+D[cur].k.replace(/[ ,]/g,"")+".png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return;}catch(e){}}
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click();},"image/png");};
 // 스물넷 다 보기(확인용 겸 도감)
-function gallery(){res.classList.remove("on");grid.innerHTML="";grid.style.gridTemplateColumns="repeat(6,1fr)";
+function gallery(){closeRes();inGallery=true;setBar();grid.innerHTML="";grid.style.gridTemplateColumns="repeat(6,1fr)";
   D.forEach((d,i)=>{const c=document.createElement("div");c.className="card";c.style.background="#e2d5bd";
-    c.innerHTML=svg(d.pic())+`<div style="position:absolute;left:0;right:0;bottom:0;background:${INK};color:#efe6d6;font-family:'Noto Sans KR',SansK,sans-serif;font-weight:700;font-size:13px;text-align:center;padding:3px 0">${d.n}</div>`;
-    c.onclick=()=>{fill(i,null);res.classList.add("on");};grid.appendChild(c);});}
+    c.innerHTML=picH(d)+`<div style="position:absolute;left:0;right:0;bottom:0;background:${INK};color:#efe6d6;font-family:'Noto Sans KR',SansK,sans-serif;font-weight:700;font-size:13px;text-align:center;padding:3px 0">${d.n}</div>`;
+    c.onclick=()=>{fill(i,null);openRes();};grid.appendChild(c);});}
 document.getElementById("all").onclick=gallery;
 const h=location.hash;
 if(h.startsWith("#shot=")){makeImage(+h.slice(6)).then(cv=>{document.body.innerHTML="";cv.style.width="100%";document.body.appendChild(cv);});}
