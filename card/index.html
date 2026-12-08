@@ -228,7 +228,7 @@ function hands(){return `<rect x="0" y="120" width="200" height="140" fill="#243
 
 const W="#f4efe4";
 const D=[
- {n:"朴僉知",k:"박첨지",pic:()=>doll({id:1,hair:"wild",beard:"long",brow:"white",ears:"big",body:{c:W},prop:"fan"}),
+ {n:"박첨지",k:"박첨지",pic:()=>doll({id:1,hair:"wild",beard:"long",brow:"white",ears:"big",body:{c:W},prop:"fan"}),
   im:"assets/c_bak.jpg",q:"“겉은 늙었어도 마음조차 늙을 수가 있겠는가?”",p:"10쪽",
   a:"겁나는 일이 몇 번 있었습니다. 지나고 보니 미꾸리 새끼만 했습니다.",b:"명이 깁니다. 허리만 챙기세요."},
  {n:"꼭두각시",k:"박첨지의 큰마누라",pic:()=>doll({id:2,hair:"braid",dots:1,eyes:"uneven",brow:"up",ears:"big",mouth:"box",body:{t:"jeogori",c:"#f1b8c0",go:RED,cuff:RED,skirt:"#27365f"}}),
@@ -255,14 +255,14 @@ const D=[
  {n:"상좌",k:"뒷절 상좌중 둘",pic:()=>wrapDoll({id:9,ears:"big",mouth:"smile",body:{c:"#9a9a98",sash:"#3f8f55"}},"translate(-34 0)")+wrapDoll({id:91,eyes:"closed",mouth:"smile",body:{c:"#9a9a98",sash:RED}},"translate(96 78) scale(.68)"),
   im:"assets/c_sangjwa.jpg",q:"“이 절에다가 시주를 하면 부귀공명을 하시련마는”",p:"38쪽. 상좌 둘이 절을 짓는 동안 대잡이들이 부르는 소리. 상좌는 말이 없습니다",
   a:"말보다 몸이 먼저 간 한 해였습니다.",b:"말 안 해도 장단 맞는 사람을 만납니다."},
- {n:"朴僉知손자",k:"박첨지 손자",pic:()=>wrapDoll({id:10,hair:"child",eyes:"big",mouth:"smile",body:{c:"#f1cf4a",belt:RED}},"translate(22 54) scale(.78)"),
+ {n:"박첨지 손자",k:"박첨지 손자",pic:()=>wrapDoll({id:10,hair:"child",eyes:"big",mouth:"smile",body:{c:"#f1cf4a",belt:RED}},"translate(22 54) scale(.78)"),
   im:"assets/c_sonja.jpg",q:"“내 나이가 금년에 여든 세-살.”",p:"19쪽. 할아버지는 열두 살이라고 합니다",
   a:"나이 계산이 안 맞는 한 해였습니다.",b:"몇 살이든 하고 싶은 걸 하는 해."},
- {n:"朴僉知 조카",k:"오조밭에 새 보러 나온 조카",pic:()=>doll({id:11,hair:"topknot",eyes:"bulge",mouth:"line",body:{c:"#a9d3ea"}}),
+ {n:"박첨지 조카",k:"오조밭에 새 보러 나온 조카",pic:()=>doll({id:11,hair:"topknot",eyes:"bulge",mouth:"line",body:{c:"#a9d3ea"}}),
   im:"assets/c_joka.jpg",q:"산받이: “그놈 참 잘 생겼다. 눈알이 톡 튀어 나온 놈이.”",p:"20쪽",
   a:"볼 것 못 볼 것 다 봤습니다.",b:"보고 싶은 것만 봐도 되는 해. 잘 생겼습니다."},
- {n:"작은朴僉知",k:"박첨지 동생",pic:()=>wrapDoll({id:12,hair:"topknot",hc:"#b9b4aa",beard:"grey",body:{c:W}},"translate(14 34) scale(.86)"),
-  im:"assets/c_jageun.jpg",q:"“내가 朴僉知 동생 작은 朴僉知여.”",p:"24쪽",
+ {n:"작은 박첨지",k:"박첨지 동생",pic:()=>wrapDoll({id:12,hair:"topknot",hc:"#b9b4aa",beard:"grey",body:{c:W}},"translate(14 34) scale(.86)"),
+  im:"assets/c_jageun.jpg",q:"“내가 박첨지 동생 작은 박첨지여.”",p:"24쪽",
   a:"누구 동생, 누구 옆으로 불린 한 해였습니다.",b:"이름 앞에 '작은'이 떨어지는 해."},
  {n:"귀팔이",k:"귀가 달랑달랑하는 사람",pic:()=>doll({id:13,skin:"#e39a55",hair:"topknot",ears:"big",beard:"goat",body:{c:"#2f5fc4"}}),
   im:"assets/c_gwipari.jpg",q:"“내가 바로 파리란 사람이여.”",p:"21쪽. 산받이: “귀가 달랑달랑하는 것이 귀팔이로구나”",
@@ -332,7 +332,7 @@ deal();
 function fill(di,slot){const d=D[di];cur=di;
   document.getElementById("rno").textContent=slot!=null?`${String(slot+1).padStart(2,"0")}번 카드`:"";
   document.getElementById("rpic").innerHTML=picH(d);
-  document.getElementById("rnm").innerHTML=`${d.n}<small>${d.k}</small>`;
+  document.getElementById("rnm").innerHTML=`${d.n}<small>${d.k===d.n?"":d.k}</small>`;
   document.getElementById("rsrc").innerHTML=`${d.q}<i>대본 ${d.p}</i>`;
   document.getElementById("r26").textContent=d.a; document.getElementById("r27").textContent=d.b;}
 function show(di,slot,c){fill(di,slot);picked=slot;document.querySelectorAll(".card").forEach(x=>x.classList.add("done"));if(c)c.classList.add("me");setBar();openRes();
@@ -356,7 +356,7 @@ async function makeImage(di){const d=D[di],FS='"Noto Serif KR",SerifK,serif',FG=
     c.fillStyle=INK;const fs=Math.min(116,Math.floor(356/d.n.length));c.font='900 '+fs+'px '+FS;c.textAlign="center";c.fillText(d.n,540,239+fs*.36);c.textAlign="left";}
   c.fillStyle=INK;c.fillRect(0,560,1080,8);c.lineWidth=16;c.strokeStyle=INK;c.strokeRect(8,8,1064,1334);
   c.textBaseline="alphabetic";c.fillStyle=INK;c.font='900 96px '+FS;c.fillText(d.n,60,676);
-  c.font='600 27px '+FG;c.fillText(d.k,62,722);
+  c.font='600 27px '+FG;if(d.k!==d.n)c.fillText(d.k,62,722);
   const big=d.q.length<=26, qs=big?54:40, ql=big?74:56;
   c.font='800 '+qs+'px '+FS;let y=wrapText(c,d.q,92,812,910,ql);
   c.fillStyle=RED;c.fillRect(60,812-qs+6,10,y-ql-(812-qs+6)+16);c.fillStyle=INK;
