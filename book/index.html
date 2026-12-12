@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스탠드업 × 꼭두각시 프로그램북</title>
+<meta property="og:title" content="스탠드업 × 꼭두각시 프로그램북">
+<meta property="og:description" content="오래된 코미디와 요즘 코미디">
+<meta property="og:image" content="https://play.survivingtraditions.com/book/m/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* 스탠드업 × 꼭두각시 온라인 프로그램북 v9 — 걸어 들어가는 마을, 자개 드림코어 */
+:root{--jade:#cbd9ce;--ground:#bfd0c3;--ink:#1d3a31;--deep:#12281f;--red:#b3262e;--cream:#f6efe2;--wood:#7a5a36;--pink:#f2a9c9;--mint:#8fd8c4;--peri:#a9b6ee;--yel:#efd866;--c:var(--pink);
+ --disp:"Black Han Sans","Noto Sans KR",sans-serif;--serif:"Noto Serif KR",serif;--sans:"Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:#8ea596;word-break:keep-all;line-height:1.65}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.app{max-width:480px;margin:0 auto;background:var(--ground);position:relative;padding-bottom:74px;overflow:hidden}
+.app::after{content:"";position:absolute;inset:0;background:url("m/grain_coarse.png");mix-blend-mode:multiply;opacity:.12;pointer-events:none;z-index:1}
+.todo{background:#fff2a8;color:#3b2f00;font-weight:700;padding:1px 5px;font-size:12px}
+
+/* ── 어귀: 곰뱅이 ── */
+.gate{position:fixed;inset:0;z-index:60;background:var(--deep);color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;max-width:480px;margin:0 auto;transition:transform .8s cubic-bezier(.7,0,.3,1);overflow:hidden}
+.gate.gone{transform:translateY(-102%)}
+.gate::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 3px,transparent 3px 40px,rgba(0,0,0,.3) 40px 44px,transparent 44px 84px)}
+.gate .door{position:absolute;left:8%;right:8%;top:9%;bottom:38%;border:6px solid var(--wood);display:grid;grid-template-columns:1fr 1fr}
+.gate .door i{border:3px solid var(--wood);margin:10px;position:relative}
+.gate .door i::after{content:"";position:absolute;top:50%;width:22px;height:22px;border:5px solid var(--yel);border-radius:50%;margin-top:-11px}
+.gate .door i:first-child::after{right:8px}.gate .door i:last-child::after{left:8px}
+.gate .door.knock{animation:knock .3s 2}
+@keyframes knock{50%{transform:translateX(5px)}}
+.gate .talk{position:relative;padding:0 22px 34px;z-index:1}
+.gate small{font-size:12.5px;font-weight:700;color:var(--yel)}
+.gate h1{font-family:var(--disp);font-weight:400;font-size:34px;line-height:1.15;margin:2px 0 10px}
+.gate p{font-size:14.5px;min-height:46px}
+.gate .ask{display:block;width:100%;margin-top:14px;padding:18px 12px;background:var(--yel);color:var(--deep);font-family:var(--disp);font-size:23px;text-align:center}
+.gate .ans{font-family:var(--disp);font-size:64px;color:var(--pink);line-height:1;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.8,.4,1);transform-origin:left bottom;height:0}
+.gate .ans.on{transform:scale(1);height:auto;margin:8px 0}
+.gate .skip{display:block;margin:14px auto 0;font-size:12px;opacity:.6;text-decoration:underline;text-align:center}
+
+/* ── 마을 머리 ── */
+.head{padding:26px 18px 8px;position:relative;z-index:2}
+.head small{font-size:12.5px;font-weight:900}
+.head h1{font-family:var(--disp);font-weight:400;font-size:11.2vw;line-height:1.05;color:var(--deep)}
+@media(min-width:480px){.head h1{font-size:54px}}
+.head h1 i{font-style:normal;font-size:.6em;vertical-align:.12em;margin:0 .06em}
+.head p{font-weight:700;font-size:14px;margin-top:6px}
+.tour{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.tour button{padding:12px 8px;text-align:center;font-weight:900;font-size:14px;border:2px solid var(--deep)}
+.tour button:first-child{background:var(--deep);color:var(--cream)}
+.jump{display:flex;gap:6px;overflow-x:auto;margin:12px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;font-size:13px;font-weight:700;padding:6px 10px;background:var(--cream)}
+
+/* ── 길과 집 ── */
+.road{position:relative;z-index:2;padding:10px 0 0}
+.road::before{content:"";position:absolute;left:25px;top:0;bottom:0;border-left:4px dashed rgba(29,58,49,.45)}
+.place{position:relative;padding:34px 14px 6px 50px}
+.place>.mark{position:absolute;left:10px;top:38px;width:34px;height:34px;background:var(--deep);color:var(--yel);font-family:var(--disp);font-size:19px;display:flex;align-items:center;justify-content:center}
+.house{position:relative}
+.roof{height:42px;background:var(--deep);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);margin:0 -10px;position:relative}
+.roof::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(90deg,var(--wood) 0 16px,#5d4326 16px 20px)}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;background:var(--t,var(--cream));padding:14px 14px 10px}
+.sign h2{font-family:var(--disp);font-weight:400;font-size:29px;line-height:1.1;color:var(--deep)}
+.sign span{font-size:12px;font-weight:700;text-align:right}
+.in{background:var(--cream);padding:14px;border:3px solid var(--t,var(--cream));border-top:0}
+.in>p{font-size:14px}
+.peek{position:absolute;right:6px;top:-58px;width:92px;z-index:-1;transform:rotate(6deg)}
+.peek.l{right:auto;left:14px;transform:rotate(-6deg)}
+/* 방(榜) */
+.bangs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bang{position:relative;background:#fff;padding:14px 11px 11px;transform:rotate(var(--r,0deg));box-shadow:2px 4px 0 rgba(0,0,0,.2)}
+.bang::before{content:"";position:absolute;left:50%;top:-7px;width:46px;height:15px;margin-left:-23px;background:var(--tp,var(--pink));transform:rotate(-3deg)}
+.bang small{display:block;font-family:var(--serif);font-weight:900;font-size:12px;color:var(--red)}
+.bang b{display:block;font-family:var(--disp);font-weight:400;font-size:19px;line-height:1.2;color:var(--deep);margin:1px 0 4px}
+.bang p{font-size:12.5px;line-height:1.45}
+.bang.w{grid-column:1/-1}
+.bang .go2{display:block;margin-top:6px;font-size:11.5px;font-weight:900;color:var(--red)}
+/* 해 보기 단추 */
+.do{display:block;width:100%;margin-top:10px;padding:14px 12px;background:var(--deep);color:var(--cream);font-family:var(--disp);font-size:20px;text-align:center}
+.do small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--yel)}
+.do:active{transform:translateY(3px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two .do{font-size:17px;padding:13px 6px}
+/* 구경거리 */
+.shelf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.shelf>*{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--deep)}
+.shelf img{width:100%;height:100%;object-fit:cover}
+.shelf span{position:absolute;left:0;right:0;bottom:0;background:var(--deep);color:var(--cream);font-size:11.5px;font-weight:900;padding:5px 6px;line-height:1.3}
+.shelf .txt{display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--disp);font-size:19px;line-height:1.2;color:var(--deep);background:var(--tt)}
+/* 닫힌 집 */
+.shut .roof{background:#0b1712}
+.shut .in{background:#0b1712;color:var(--cream);border-color:#0b1712;position:relative;padding-top:18px}
+.shut h3{font-family:var(--disp);font-weight:400;font-size:27px;line-height:1.15}
+.shut .seal{position:absolute;right:12px;top:12px;width:64px;height:64px;border:3px solid var(--pink);color:var(--pink);font-family:var(--serif);font-weight:900;font-size:16px;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(9deg)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.doors button{aspect-ratio:3/4;border:3px solid var(--wood);position:relative;text-align:center;font-family:var(--disp);font-size:17px;color:var(--cream);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:0}
+.doors button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.62) contrast(1.05);transition:filter .3s}
+.doors button span{position:relative;z-index:1;width:100%;background:#0b1712;padding:7px 2px 6px;font-size:15px;border-top:3px solid var(--wood)}
+.doors button b{position:absolute;left:0;right:0;top:66%;height:16px;background:var(--wood);z-index:1;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.doors button.open img{filter:none}.doors button.open b{display:none}.doors button.open span{background:var(--t);color:var(--deep)}
+.doors button::after{content:"";position:absolute;left:50%;top:66%;margin:-7px 0 0 -15px;width:24px;height:24px;border:4px solid var(--yel);border-radius:50%;z-index:2;background:#0b1712}
+.doors button.open::after{display:none}
+.doors button.open{background:var(--t);color:var(--deep);border-color:var(--deep)}
+.cd{display:flex;gap:6px;margin-top:12px}
+.cd div{flex:1;border:1.5px solid rgba(246,239,226,.6);text-align:center;padding:7px 0 4px}
+.cd strong{display:block;font-family:var(--serif);font-size:38px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cd div:last-child{border-color:var(--red);background:var(--red);animation:beat 1s steps(1) infinite}
+@keyframes beat{0%{background:var(--red)}50%{background:transparent}}
+.cdlab{font-size:12.5px;margin-top:14px;letter-spacing:.02em}
+.cd em{font-style:normal;font-size:10.5px}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-8px) rotate(-1deg)}40%{transform:translateX(7px) rotate(1deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+/* 모이는 자리 */
+.pan .row{display:block;border-top:2px solid var(--ink);padding:12px 0}
+.pan .row b{display:flex;justify-content:space-between;font-family:var(--disp);font-weight:400;font-size:22px}
+.pan .row b::after{content:"\2192";font-family:var(--sans)}
+.foot{padding:26px 18px 8px;font-size:12px;text-align:center;font-weight:700;position:relative;z-index:2}
+
+/* ── 놀이판(무대) ── */
+.stage{position:relative;height:96vw;max-height:440px;background:var(--deep);overflow:hidden;touch-action:pan-y}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 3px,transparent 3px 26px,rgba(0,0,0,.28) 26px 30px,transparent 30px 54px)}
+.light{position:absolute;left:50%;top:-6%;width:86%;height:92%;transform:translateX(-50%);background:linear-gradient(rgba(246,239,226,.34),rgba(246,239,226,.05));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:0;transition:opacity .5s}
+.stage.live .light{opacity:1}
+.neon{position:absolute;left:0;right:0;top:12px;text-align:center;font-family:var(--disp);font-size:25px;color:var(--c);text-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent);transition:color .4s}
+.neon i{font-style:normal;font-size:.6em;margin:0 .1em;vertical-align:.14em}
+.doll{position:absolute;left:50%;bottom:22%;width:46%;transform:translate(-50%,var(--y,112%));transition:transform .7s cubic-bezier(.2,1.4,.4,1);z-index:2}
+.doll.drag{transition:none}
+.doll img{width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));pointer-events:none}
+.doll::after{content:"";position:absolute;left:50%;top:96%;width:9px;height:300px;margin-left:-4px;background:var(--wood);z-index:-1}
+.doll.nod img{animation:nod .5s}
+@keyframes nod{30%{transform:translateY(6%) rotate(-4deg)}65%{transform:translateY(-3%) rotate(4deg)}}
+.pojang{position:absolute;left:0;right:0;bottom:0;height:24%;background:var(--c);z-index:3;border-top:8px solid var(--wood);transition:background .4s}
+.pojang::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 2px,transparent 2px 30px,rgba(0,0,0,.13) 30px 33px,transparent 33px 62px)}
+.who{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;gap:2px;z-index:1}
+.who button{font-family:var(--disp);font-size:16px;color:var(--deep);padding:7px 7px;opacity:.5}
+.who button.sel{opacity:1;box-shadow:inset 0 -4px 0 var(--deep)}
+.mic{position:absolute;left:24%;bottom:0;width:5px;height:44%;background:#0b0b0b;z-index:4;transform:rotate(4deg);transform-origin:bottom;pointer-events:none}
+.mic::before{content:"";position:absolute;left:-7px;top:-24px;width:19px;height:28px;border-radius:9px;background:#2b2b2b;box-shadow:inset 0 -9px 0 #0b0b0b}
+.say{position:absolute;left:5%;right:5%;top:16%;z-index:4;text-align:center;pointer-events:none}
+.say p{display:inline-block;background:var(--cream);color:#15201b;font-family:var(--serif);font-weight:900;font-size:19px;line-height:1.42;padding:9px 13px;max-width:100%;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;position:relative}
+.say p.on{opacity:1;transform:none}
+.say p::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-9px;border:9px solid transparent;border-top:12px solid var(--cream);border-bottom:0}
+.sanb{position:absolute;right:10px;bottom:26%;z-index:4;font-family:var(--disp);font-size:24px;color:var(--yel);transform:rotate(-8deg) scale(0);transition:transform .25s cubic-bezier(.2,1.8,.4,1)}
+.sanb.on{transform:rotate(-8deg) scale(1)}
+.sanb small{display:block;font-family:var(--sans);font-size:10.5px;font-weight:700;color:var(--cream);text-align:right}
+.flo{position:absolute;bottom:26%;z-index:4;font-family:var(--disp);font-size:19px;color:var(--cream);animation:flo 1.3s forwards;pointer-events:none}
+@keyframes flo{to{transform:translateY(-170px) rotate(8deg);opacity:0}}
+.tip{position:absolute;left:0;right:0;bottom:27%;text-align:center;z-index:4;font-size:12px;font-weight:900;color:var(--yel);pointer-events:none}
+.aft{display:none}body.done .aft{display:grid}body.done .bef{display:none}
+.msg{font-size:12.5px;font-weight:700;color:var(--red);margin-top:8px}
+/* 장구 */
+.jang{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.jang button{aspect-ratio:1;border-radius:50%;background:var(--cream);border:8px solid var(--red);font-family:var(--disp);font-size:24px;text-align:center;color:var(--deep);box-shadow:inset 0 0 0 4px var(--wood)}
+.jang button:active,.jang button.hit{transform:scale(.93);background:var(--yel)}
+.jlog{font-family:var(--serif);font-weight:900;font-size:17px;min-height:28px;margin-top:8px;letter-spacing:.06em;overflow:hidden;white-space:nowrap;text-align:right;direction:rtl}
+
+/* ── 아래에서 올라오는 종이 ── */
+.room{position:fixed;inset:0;z-index:40;display:none}
+.room.on{display:block}
+.room .dim{position:absolute;inset:0;background:rgba(8,20,15,.7);animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:6vh;max-width:480px;margin:0 auto;background:var(--cream);display:flex;flex-direction:column;animation:rise .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes rise{from{transform:translateY(100%)}}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--deep);color:var(--cream);flex:none}
+.sheet header b{font-family:var(--disp);font-weight:400;font-size:23px}
+.sheet header button{font-weight:900;font-size:14px;border:1.5px solid var(--cream);padding:5px 12px}
+.body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 20px 110px;flex:1}
+.body h4{font-size:13px;font-weight:900;margin:26px 0 10px;border-top:2px solid var(--ink);padding-top:10px}
+.body h4:first-child{margin-top:0;border:0;padding:0}
+.body p{font-size:15px}
+.lead{font-family:var(--serif);font-weight:600;font-size:17.5px!important;line-height:1.85}
+.lead b{font-weight:900;box-shadow:inset 0 -.5em 0 rgba(239,216,102,.8)}
+.note{font-size:12.5px!important;opacity:.8;margin-top:10px}
+.info div,.cast div{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid rgba(29,58,49,.3);font-size:15px}
+.info{border-top:2px solid var(--ink);margin-top:20px}
+.info dt{font-weight:900;font-size:13px;padding-top:2px}.info dd b{font-weight:900;font-size:17px}
+.cast{border-top:2px solid var(--ink);margin-top:18px}.cast div{grid-template-columns:86px 1fr}
+.cast dt{font-family:var(--serif);font-weight:900;font-size:17px}
+.act{margin:0 -20px;padding:0 20px 24px}
+.act .bar{display:flex;align-items:flex-end;gap:12px;padding:14px 0 10px;border-top:8px solid var(--t)}
+.act .n{font-family:var(--disp);font-size:70px;line-height:.8;color:var(--deep)}
+.act .w small{display:block;font-size:12.5px;font-weight:700}
+.act .w b{font-family:var(--disp);font-weight:400;font-size:32px;line-height:1.05;color:var(--deep)}
+.act .w em{font-style:normal;font-family:var(--serif);font-weight:900;font-size:15px;color:var(--red);margin-left:6px}
+.act figure{margin:0 -20px}
+.act .d{font-family:var(--serif);font-weight:900;font-size:18px!important;line-height:1.5;margin-top:12px}
+.cr{display:grid;grid-template-columns:96px 1fr;gap:8px 12px;font-size:15px}
+.cr dt{font-size:13px;font-weight:700;opacity:.7;padding-top:2px}.cr dd{font-weight:900}
+.cr .g{grid-column:1/-1;height:8px;border-bottom:1px solid rgba(29,58,49,.3);margin-bottom:8px}
+.notes{list-style:none;font-size:14.5px}
+.notes li{padding:10px 0 10px 16px;position:relative;border-bottom:1px solid rgba(29,58,49,.3)}
+.notes li::before{content:"*";position:absolute;left:0;color:var(--red);font-weight:900}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(29,58,49,.3);font-size:14.5px}
+.tl li b{font-family:var(--serif);font-weight:900;font-size:17px;color:var(--red)}
+.swipe{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:none;width:70%;scroll-snap-align:center}
+.swipe.w>*{width:86%}
+.swipe figure img,.swipe figure video{width:100%;background:#000}
+.swipe figcaption{font-size:12.5px;margin-top:6px;font-weight:700}
+.hintr{font-size:12px!important;font-weight:700;color:var(--red);margin-bottom:8px}
+video{width:100%;background:#000}
+.play{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-bottom:1px solid rgba(29,58,49,.3)}
+.play i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--deep);position:relative}
+.play i::after{content:"";position:absolute;left:16px;top:12px;border:9px solid transparent;border-left:14px solid var(--cream);border-right:0}
+.play.on i{background:var(--red)}.play.on i::after{left:13px;top:13px;width:5px;height:16px;border:0;border-left:5px solid var(--cream);border-right:5px solid var(--cream)}
+.play b{font-family:var(--disp);font-weight:400;font-size:21px;display:block;line-height:1.2}
+.play span{font-size:12.5px}
+.big-link{display:block;padding:16px;background:var(--deep);color:var(--cream);font-family:var(--disp);font-size:21px;margin-top:12px;text-align:center;width:100%}
+.big-link span{display:block;font-family:var(--sans);font-size:12.5px;opacity:.85}
+.grid24{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.grid24 button{aspect-ratio:4/5;background:#e9dfcb;overflow:hidden}
+.grid24 img{width:100%;height:100%;object-fit:cover}
+.grid24 button.sel{outline:3px solid var(--red);outline-offset:-3px}
+.one{margin-top:14px;border-top:2px solid var(--ink);padding-top:12px;min-height:110px}
+.one b{font-family:var(--disp);font-weight:400;font-size:27px}
+.one i{font-style:normal;font-size:12.5px;color:var(--red);display:block;font-weight:700}
+.one p{font-family:var(--serif);font-weight:600;font-size:17px;margin-top:6px;line-height:1.55}
+.one small{font-size:12px;opacity:.75}
+textarea{display:block;width:100%;height:124px;padding:13px 14px;border:2px solid var(--deep);background:#fff;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.5;resize:none;border-radius:0;outline:none}
+textarea:focus{box-shadow:6px 6px 0 var(--c)}
+.cnt{text-align:right;font-size:12px;font-weight:700;margin-top:5px}
+.seeds{display:flex;flex-wrap:wrap;gap:6px}
+.seeds button{font-size:13px;font-weight:700;border:1.5px solid var(--deep);padding:6px 10px}
+.big-link[disabled]{opacity:.35}
+/* 세간 나누기 */
+.segan .item{font-family:var(--disp);font-size:40px;line-height:1.15;color:var(--deep);min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:2px solid var(--deep);margin:12px 0 10px;padding:10px}
+.segan .left{font-size:12.5px;font-weight:700;text-align:center}
+.segan .to{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.segan .to button{padding:12px 6px 10px;text-align:center;font-family:var(--disp);font-size:19px;color:var(--deep)}
+.segan .to img{height:76px;margin:0 auto 4px}
+.segan .to button:first-child{background:var(--pink)}.segan .to button:last-child{background:var(--peri)}
+.piles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.piles div{border-top:6px solid var(--t);padding-top:8px;font-size:14px}
+.piles b{display:block;font-family:var(--disp);font-weight:400;font-size:18px}
+.piles li{list-style:none;padding:3px 0;border-bottom:1px solid rgba(29,58,49,.25);font-weight:700}
+
+/* ── 아래 고정 노래 ── */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:480px;margin:0 auto;background:#08130f;color:var(--cream);display:flex;align-items:center;gap:10px;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+.player .pp{flex:none;width:42px;height:42px;border-radius:50%;background:var(--red);position:relative}
+.player .pp::after{content:"";position:absolute;left:16px;top:12px;border:9px solid transparent;border-left:14px solid #fff;border-right:0}
+.player.on .pp::after{left:13px;top:13px;width:5px;height:16px;border:0;border-left:5px solid #fff;border-right:5px solid #fff}
+.player .t{flex:1;min-width:0}
+.player .t b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .t span{font-size:11px;opacity:.75}
+.player .nx{font-size:12px;font-weight:700;border:1px solid rgba(246,239,226,.5);padding:6px 9px}
+.prog{position:absolute;left:0;top:0;height:3px;background:var(--yel);width:0}
+
+/* ══ v9 자개 드림코어: 별 뜬 검은 밤, 금테 두른 자개 산, 진줏빛 판 ══ */
+:root{--jade:#0a0820;--ground:#07061a;--ink:#221a3a;--deep:#0c0a22;--red:#e8368f;--cream:#fffdf7;--wood:#e8c977;--pink:#ffb5dd;--mint:#aef3e2;--peri:#c9c0ff;--yel:#fff1c2;--gold:#e8c977;--pearl:linear-gradient(115deg,#ffe3f3 0,#e2fbf3 22%,#ece2ff 45%,#fff6d8 66%,#dff3ff 84%,#ffdff0 100%)}
+body{background:#030210}
+.app{background:
+ radial-gradient(420px 300px at 88% 9%,rgba(120,80,220,.42),transparent 70%),radial-gradient(380px 300px at 5% 30%,rgba(40,110,220,.34),transparent 70%),
+ radial-gradient(420px 320px at 95% 55%,rgba(220,80,170,.26),transparent 70%),radial-gradient(420px 320px at 0 78%,rgba(60,190,190,.24),transparent 70%),#07061a}
+.app::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 37% 62%,#cfe 99%,transparent),radial-gradient(1.4px 1.4px at 68% 27%,#fff 99%,transparent),radial-gradient(1px 1px at 86% 74%,#fdf 99%,transparent),radial-gradient(1px 1px at 52% 88%,#fff 99%,transparent),radial-gradient(1.6px 1.6px at 24% 44%,#bff 99%,transparent),radial-gradient(.8px .8px at 77% 52%,#fff 99%,transparent),radial-gradient(.8px .8px at 6% 80%,#fff 99%,transparent);background-size:210px 210px;pointer-events:none;z-index:0}
+.app::after{display:none}
+.gate{background:#05041a}
+.gate::before{background:none;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 37% 62%,#cfe 99%,transparent),radial-gradient(1.4px 1.4px at 68% 27%,#fff 99%,transparent),radial-gradient(1px 1px at 86% 74%,#fdf 99%,transparent),radial-gradient(1px 1px at 52% 88%,#fff 99%,transparent),radial-gradient(1.6px 1.6px at 24% 44%,#bff 99%,transparent),radial-gradient(.8px .8px at 77% 52%,#fff 99%,transparent),radial-gradient(.8px .8px at 6% 80%,#fff 99%,transparent);background-size:200px 200px}
+.gate .door{border:3px solid var(--gold);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g0%22 x1=%221%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffd3ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23a6e4ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffb5dd%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g1%22 x1=%221%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23e3d2ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23ffd0ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23bfe9ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23fff4cf%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%239ff0d8%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g2%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffc6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23aef3e2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23c3b8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffd9ef%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g3%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%238fd9ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b7a9ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%239ff0d8%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%236fc0e8%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23d6c8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%238fe6da%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g4%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffc2e2%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffe9bd%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23c9f7ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23e7c8ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23ffb0d8%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23bfe6ff%22/%3E%3C/linearGradient%3E%3Cfilter id=%22sh%22 x=%220%22 y=%220%22 width=%22100%%22 height=%22100%%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.012 .05%22 numOctaves=%222%22 seed=%223%22 result=%22t%22/%3E%3CfeColorMatrix in=%22t%22 type=%22matrix%22 values=%221.6 0 0 0 -.25  0 1.6 0 0 -.25  0 0 1.6 0 -.25  0 0 0 0 .55%22 result=%22c%22/%3E%3CfeComposite in=%22c%22 in2=%22SourceAlpha%22 operator=%22in%22 result=%22m%22/%3E%3CfeBlend in=%22SourceGraphic%22 in2=%22m%22 mode=%22soft-light%22/%3E%3C/filter%3E%3CradialGradient id=%22mo%22 cx=%220.4%22 cy=%220.35%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffdf2%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23f3e6c4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d9c28a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%22248%22 cy=%22108%22 r=%2281%22 fill=%22url(%23mo)%22 stroke=%22%23e8c977%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M-112.1,300 C-11.9,160.6 32.6,46.5 110.6,46.5 C199.6,46.5 244.2,173.3 333.3,300 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-63.2,300 C15.0,191.3 49.8,102.3 110.6,102.3 C180.0,102.3 214.8,201.1 284.3,300 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-14.2,300 C42.0,221.9 66.9,158.1 110.6,158.1 C160.4,158.1 185.4,229.0 235.3,300 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M43.8,300 C147.1,160.6 193.1,46.6 273.4,46.6 C365.3,46.6 411.2,173.3 503.1,300 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M94.3,300 C174.9,191.3 210.7,102.3 273.4,102.3 C345.1,102.3 380.9,201.2 452.6,300 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M144.8,300 C202.7,221.9 228.4,158.1 273.4,158.1 C324.9,158.1 350.6,229.0 402.0,300 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-69.0,300 C-8.7,195.1 18.2,109.2 65.1,109.2 C118.7,109.2 145.5,204.6 199.2,300 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-39.5,300 C7.6,218.2 28.5,151.2 65.1,151.2 C106.9,151.2 127.8,225.6 169.7,300 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-10.0,300 C23.8,241.2 38.8,193.2 65.1,193.2 C95.1,193.2 110.1,246.6 140.2,300 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M96.6,300 C154.2,210.7 179.8,137.6 224.5,137.6 C275.7,137.6 301.3,218.8 352.4,300 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M124.8,300 C169.7,230.3 189.6,173.3 224.5,173.3 C264.4,173.3 284.4,236.7 324.3,300 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M152.9,300 C185.1,250.0 199.5,209.0 224.5,209.0 C253.2,209.0 267.5,254.5 296.2,300 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M159.6,300 C227.5,192.2 257.8,104.1 310.6,104.1 C371.1,104.1 401.3,202.0 461.7,300 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M192.8,300 C245.8,215.9 269.4,147.2 310.6,147.2 C357.8,147.2 381.3,223.6 428.5,300 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M226.0,300 C264.1,239.6 281.0,190.3 310.6,190.3 C344.5,190.3 361.4,245.1 395.2,300 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-19.6,300 C19.0,249.7 36.2,208.5 66.2,208.5 C100.5,208.5 117.6,254.3 152.0,300 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-0.7,300 C29.4,260.8 42.8,228.7 66.2,228.7 C92.9,228.7 106.3,264.3 133.1,300 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M18.1,300 C39.8,271.8 49.4,248.8 66.2,248.8 C85.4,248.8 95.0,274.4 114.2,300 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M48.9,300 C99.2,244.4 121.6,199.0 160.7,199.0 C205.4,199.0 227.8,249.5 272.6,300 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M73.5,300 C112.7,256.7 130.2,221.2 160.7,221.2 C195.6,221.2 213.0,260.6 247.9,300 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M98.1,300 C126.3,268.9 138.8,243.4 160.7,243.4 C185.8,243.4 198.3,271.7 223.3,300 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M134.8,300 C185.4,257.2 207.9,222.2 247.2,222.2 C292.2,222.2 314.7,261.1 359.7,300 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M159.5,300 C199.0,266.6 216.5,239.3 247.2,239.3 C282.3,239.3 299.8,269.7 334.9,300 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M184.3,300 C212.6,276.0 225.2,256.4 247.2,256.4 C272.4,256.4 285.0,278.2 310.2,300 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M232.0,300 C274.7,240.8 293.6,192.4 326.8,192.4 C364.7,192.4 383.7,246.2 421.6,300 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M252.9,300 C286.1,253.8 300.9,216.1 326.8,216.1 C356.4,216.1 371.2,258.0 400.7,300 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M273.7,300 C297.6,266.9 308.2,239.7 326.8,239.7 C348.0,239.7 358.6,269.9 379.9,300 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3C/svg%3E") center bottom/100% 78% no-repeat,#0a0820;box-shadow:0 0 30px rgba(201,192,255,.5)}
+.gate .door i{border:1.5px solid var(--gold);background:rgba(7,6,26,.3)}
+.gate .door i::after{border-color:var(--gold);background:var(--pearl)}
+.gate small{color:var(--gold)}
+.gate .ask{background:var(--pearl);border:2px solid var(--gold)}
+/* 머리 */
+.head{color:#fff;padding:30px 18px 300px}
+.head small{color:var(--gold);letter-spacing:.03em}
+.head h1{color:transparent;background:var(--pearl);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.6px var(--gold);filter:drop-shadow(0 0 12px rgba(201,192,255,.7))}
+.head p{color:#fff}
+.tour button{border:1.5px solid var(--gold);color:#fff;background:rgba(255,255,255,.06)}
+.tour button:first-child{background:var(--pearl);color:var(--deep)}
+.jump a{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(232,201,119,.8)}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:290px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 480 290%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g0%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffd3ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23a6e4ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffb5dd%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g1%22 x1=%221%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23e3d2ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23ffd0ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23bfe9ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23fff4cf%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%239ff0d8%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g2%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffc6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23aef3e2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23c3b8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffd9ef%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g3%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%238fd9ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b7a9ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%239ff0d8%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%236fc0e8%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23d6c8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%238fe6da%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g4%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffc2e2%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffe9bd%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23c9f7ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23e7c8ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23ffb0d8%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23bfe6ff%22/%3E%3C/linearGradient%3E%3Cfilter id=%22sh%22 x=%220%22 y=%220%22 width=%22100%%22 height=%22100%%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.012 .05%22 numOctaves=%222%22 seed=%227%22 result=%22t%22/%3E%3CfeColorMatrix in=%22t%22 type=%22matrix%22 values=%221.6 0 0 0 -.25  0 1.6 0 0 -.25  0 0 1.6 0 -.25  0 0 0 0 .55%22 result=%22c%22/%3E%3CfeComposite in=%22c%22 in2=%22SourceAlpha%22 operator=%22in%22 result=%22m%22/%3E%3CfeBlend in=%22SourceGraphic%22 in2=%22m%22 mode=%22soft-light%22/%3E%3C/filter%3E%3CradialGradient id=%22mo%22 cx=%220.4%22 cy=%220.35%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffdf2%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23f3e6c4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d9c28a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%22297%22 cy=%22104%22 r=%2278%22 fill=%22url(%23mo)%22 stroke=%22%23e8c977%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M-20.3,290 C36.4,158.1 61.6,50.2 105.7,50.2 C156.1,50.2 181.3,170.1 231.7,290 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M7.4,290 C51.6,187.1 71.3,103.0 105.7,103.0 C145.0,103.0 164.7,196.5 204.0,290 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M35.1,290 C66.9,216.2 81.0,155.7 105.7,155.7 C133.9,155.7 148.0,222.9 176.3,290 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M91.7,290 C148.2,153.9 173.3,42.6 217.2,42.6 C267.4,42.6 292.5,166.3 342.7,290 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M119.3,290 C163.3,183.9 182.9,97.0 217.2,97.0 C256.3,97.0 275.9,193.5 315.1,290 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M146.9,290 C178.5,213.8 192.6,151.5 217.2,151.5 C245.3,151.5 259.3,220.7 287.5,290 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M220.1,290 C286.3,164.4 315.7,61.6 367.3,61.6 C426.1,61.6 455.6,175.8 514.4,290 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M252.5,290 C304.1,192.0 327.1,111.8 367.3,111.8 C413.2,111.8 436.1,200.9 482.0,290 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M284.8,290 C321.9,219.6 338.4,162.1 367.3,162.1 C400.2,162.1 416.7,226.0 449.7,290 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-33.4,290 C20.7,199.6 44.8,125.7 86.8,125.7 C135.0,125.7 159.0,207.8 207.1,290 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-7.0,290 C35.3,219.5 54.0,161.8 86.8,161.8 C124.4,161.8 143.1,225.9 180.7,290 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M19.5,290 C49.8,239.4 63.3,198.0 86.8,198.0 C113.8,198.0 127.3,244.0 154.2,290 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M75.6,290 C124.7,209.6 146.5,143.9 184.6,143.9 C228.2,143.9 250.1,216.9 293.7,290 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M99.6,290 C137.8,227.3 154.9,176.0 184.6,176.0 C218.6,176.0 235.7,233.0 269.7,290 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M123.6,290 C151.0,245.0 163.3,208.2 184.6,208.2 C209.1,208.2 221.3,249.1 245.7,290 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M207.0,290 C250.4,195.4 269.7,118.0 303.4,118.0 C342.0,118.0 361.2,204.0 399.8,290 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M228.2,290 C262.0,216.2 277.1,155.9 303.4,155.9 C333.5,155.9 348.5,222.9 378.6,290 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M249.4,290 C273.7,237.0 284.5,193.7 303.4,193.7 C325.0,193.7 335.8,241.9 357.4,290 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M292.3,290 C339.4,205.6 360.4,136.5 397.1,136.5 C439.0,136.5 460.0,213.2 501.9,290 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M315.3,290 C352.1,224.1 368.5,170.2 397.1,170.2 C429.8,170.2 446.1,230.1 478.8,290 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M338.4,290 C364.8,242.7 376.5,204.0 397.1,204.0 C420.5,204.0 432.3,247.0 455.8,290 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-65.0,290 C-22.7,231.0 -3.9,182.7 28.9,182.7 C66.5,182.7 85.3,236.4 122.9,290 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-44.3,290 C-11.4,244.0 3.3,206.3 28.9,206.3 C58.3,206.3 72.9,248.2 102.2,290 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-23.7,290 C0.0,257.0 10.5,229.9 28.9,229.9 C50.0,229.9 60.5,260.0 81.5,290 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M71.9,290 C105.4,227.7 120.2,176.8 146.3,176.8 C176.1,176.8 190.9,233.4 220.7,290 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M88.3,290 C114.4,241.4 126.0,201.7 146.3,201.7 C169.5,201.7 181.1,245.8 204.3,290 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M104.6,290 C123.4,255.1 131.7,226.6 146.3,226.6 C163.0,226.6 171.3,258.3 188.0,290 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M147.4,290 C189.0,246.0 207.5,210.1 239.8,210.1 C276.8,210.1 295.3,250.0 332.2,290 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M167.7,290 C200.2,255.7 214.6,227.6 239.8,227.6 C268.7,227.6 283.1,258.8 311.9,290 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M188.1,290 C211.4,265.4 221.7,245.2 239.8,245.2 C260.5,245.2 270.9,267.6 291.6,290 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M250.7,290 C290.9,233.9 308.8,187.9 340.1,187.9 C375.9,187.9 393.7,239.0 429.5,290 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M270.4,290 C301.8,246.2 315.7,210.4 340.1,210.4 C368.0,210.4 381.9,250.2 409.8,290 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M290.0,290 C312.6,258.6 322.6,232.8 340.1,232.8 C360.1,232.8 370.1,261.4 390.2,290 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M360.2,290 C396.8,240.9 413.1,200.7 441.6,200.7 C474.1,200.7 490.4,245.3 522.9,290 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M378.1,290 C406.6,251.7 419.3,220.3 441.6,220.3 C466.9,220.3 479.6,255.2 505.0,290 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M396.0,290 C416.5,262.5 425.6,240.0 441.6,240.0 C459.8,240.0 468.9,265.0 487.1,290 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+/* 길 */
+.road::before{border-left:2px solid var(--gold);left:27px;opacity:.9}
+.place>.mark{border-radius:50%;width:38px;height:38px;left:8px;color:var(--deep);background:var(--pearl);border:2px solid var(--gold);box-shadow:0 0 14px rgba(201,192,255,.8)}
+/* 집 */
+.roof{height:92px;margin:0 -6px -2px;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 92%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g0%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffd3ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23a6e4ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffb5dd%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g1%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23e3d2ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23ffd0ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23bfe9ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23fff4cf%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%239ff0d8%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g2%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffc6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23aef3e2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23c3b8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffd9ef%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g3%22 x1=%221%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%238fd9ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b7a9ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%239ff0d8%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%236fc0e8%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23d6c8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%238fe6da%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g4%22 x1=%221%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffc2e2%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffe9bd%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23c9f7ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23e7c8ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23ffb0d8%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23bfe6ff%22/%3E%3C/linearGradient%3E%3Cfilter id=%22sh%22 x=%220%22 y=%220%22 width=%22100%%22 height=%22100%%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.012 .05%22 numOctaves=%222%22 seed=%2211%22 result=%22t%22/%3E%3CfeColorMatrix in=%22t%22 type=%22matrix%22 values=%221.6 0 0 0 -.25  0 1.6 0 0 -.25  0 0 1.6 0 -.25  0 0 0 0 .55%22 result=%22c%22/%3E%3CfeComposite in=%22c%22 in2=%22SourceAlpha%22 operator=%22in%22 result=%22m%22/%3E%3CfeBlend in=%22SourceGraphic%22 in2=%22m%22 mode=%22soft-light%22/%3E%3C/filter%3E%3CradialGradient id=%22mo%22 cx=%220.4%22 cy=%220.35%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffdf2%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23f3e6c4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d9c28a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M-42.3,92 C19.8,46.1 47.4,8.6 95.6,8.6 C150.8,8.6 178.4,50.3 233.5,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-12.0,92 C36.5,56.2 58.0,27.0 95.6,27.0 C138.6,27.0 160.2,59.5 203.2,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M18.4,92 C53.1,66.3 68.6,45.3 95.6,45.3 C126.5,45.3 142.0,68.7 172.8,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M62.4,92 C119.9,43.0 145.5,2.8 190.2,2.8 C241.4,2.8 266.9,47.4 318.0,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M90.6,92 C135.4,53.8 155.3,22.5 190.2,22.5 C230.1,22.5 250.0,57.2 289.9,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M118.7,92 C150.9,64.5 165.2,42.1 190.2,42.1 C218.9,42.1 233.2,67.0 261.8,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M240.4,92 C300.4,45.2 327.0,6.8 373.7,6.8 C427.0,6.8 453.6,49.4 506.9,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M269.7,92 C316.5,55.5 337.3,25.6 373.7,25.6 C415.2,25.6 436.0,58.8 477.6,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M299.1,92 C332.6,65.8 347.6,44.3 373.7,44.3 C403.5,44.3 418.4,68.2 448.3,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-46.7,92 C2.8,61.6 24.8,36.8 63.3,36.8 C107.2,36.8 129.2,64.4 173.2,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-22.5,92 C16.1,68.3 33.2,48.9 63.3,48.9 C97.5,48.9 114.7,70.5 149.0,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M1.7,92 C29.4,75.0 41.7,61.1 63.3,61.1 C87.9,61.1 100.2,76.5 124.8,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M49.9,92 C90.8,58.0 109.0,30.3 140.8,30.3 C177.1,30.3 195.3,61.1 231.6,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M69.9,92 C101.8,65.5 116.0,43.9 140.8,43.9 C169.1,43.9 183.3,67.9 211.7,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M89.9,92 C112.8,73.0 123.0,57.4 140.8,57.4 C161.1,57.4 171.3,74.7 191.7,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M193.4,92 C237.0,60.2 256.4,34.1 290.3,34.1 C329.0,34.1 348.4,63.1 387.2,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M214.7,92 C248.7,67.2 263.9,46.9 290.3,46.9 C320.5,46.9 335.6,69.4 365.8,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M236.1,92 C260.5,74.2 271.3,59.6 290.3,59.6 C312.0,59.6 322.8,75.8 344.5,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M275.4,92 C325.2,59.6 347.3,33.1 386.1,33.1 C430.3,33.1 452.5,62.6 496.7,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M299.7,92 C338.6,66.7 355.8,46.1 386.1,46.1 C420.6,46.1 437.8,69.0 472.4,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M324.1,92 C352.0,73.9 364.4,59.0 386.1,59.0 C410.8,59.0 423.2,75.5 448.0,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-33.7,92 C0.4,76.8 15.6,64.4 42.1,64.4 C72.4,64.4 87.6,78.2 117.9,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-17.0,92 C9.6,80.1 21.4,70.5 42.1,70.5 C65.8,70.5 77.6,81.2 101.2,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-0.3,92 C18.8,83.5 27.3,76.5 42.1,76.5 C59.1,76.5 67.6,84.3 84.6,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M64.0,92 C98.7,72.1 114.2,55.9 141.1,55.9 C172.0,55.9 187.4,73.9 218.2,92 Z%22 fill=%22url(%23g2)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M81.0,92 C108.1,76.5 120.1,63.8 141.1,63.8 C165.2,63.8 177.2,77.9 201.3,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M98.0,92 C117.4,80.9 126.0,71.8 141.1,71.8 C158.4,71.8 167.0,81.9 184.3,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M113.5,92 C152.1,71.4 169.3,54.6 199.3,54.6 C233.6,54.6 250.8,73.3 285.1,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M132.4,92 C162.5,75.9 175.9,62.8 199.3,62.8 C226.1,62.8 239.5,77.4 266.3,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M151.2,92 C172.9,80.5 182.5,71.0 199.3,71.0 C218.5,71.0 228.1,81.5 247.4,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M243.6,92 C279.5,76.6 295.4,63.9 323.2,63.9 C355.1,63.9 371.0,78.0 402.9,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M261.2,92 C289.1,80.0 301.5,70.1 323.2,70.1 C348.1,70.1 360.5,81.1 385.3,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M278.7,92 C298.7,83.4 307.6,76.3 323.2,76.3 C341.1,76.3 350.0,84.1 367.8,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M284.8,92 C329.1,71.1 348.9,53.9 383.4,53.9 C422.8,53.9 442.6,73.0 482.0,92 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M306.5,92 C341.1,75.7 356.5,62.3 383.4,62.3 C414.2,62.3 429.6,77.2 460.3,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M328.2,92 C353.0,80.3 364.1,70.7 383.4,70.7 C405.5,70.7 416.5,81.3 438.6,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.place:nth-child(even) .roof{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 92%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g0%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffd3ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23a6e4ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffb5dd%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g1%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23e3d2ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23ffd0ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23bfe9ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23fff4cf%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%239ff0d8%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g2%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffc6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23aef3e2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23c3b8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffd9ef%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g3%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%%22 stop-color=%22%238fd9ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b7a9ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%239ff0d8%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%236fc0e8%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23d6c8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%238fe6da%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g4%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffc2e2%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffe9bd%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23c9f7ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23e7c8ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23ffb0d8%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23bfe6ff%22/%3E%3C/linearGradient%3E%3Cfilter id=%22sh%22 x=%220%22 y=%220%22 width=%22100%%22 height=%22100%%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.012 .05%22 numOctaves=%222%22 seed=%2223%22 result=%22t%22/%3E%3CfeColorMatrix in=%22t%22 type=%22matrix%22 values=%221.6 0 0 0 -.25  0 1.6 0 0 -.25  0 0 1.6 0 -.25  0 0 0 0 .55%22 result=%22c%22/%3E%3CfeComposite in=%22c%22 in2=%22SourceAlpha%22 operator=%22in%22 result=%22m%22/%3E%3CfeBlend in=%22SourceGraphic%22 in2=%22m%22 mode=%22soft-light%22/%3E%3C/filter%3E%3CradialGradient id=%22mo%22 cx=%220.4%22 cy=%220.35%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffdf2%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23f3e6c4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d9c28a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M-49.9,92 C-5.7,46.8 14.0,9.9 48.4,9.9 C87.7,9.9 107.3,50.9 146.6,92 Z%22 fill=%22url(%23g2)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-28.3,92 C6.2,56.8 21.5,27.9 48.4,27.9 C79.0,27.9 94.3,60.0 125.0,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-6.7,92 C18.1,66.7 29.1,46.0 48.4,46.0 C70.4,46.0 81.4,69.0 103.4,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M69.7,92 C111.2,45.2 129.7,6.9 162.0,6.9 C198.8,6.9 217.3,49.4 254.2,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M90.0,92 C122.4,55.5 136.8,25.6 162.0,25.6 C190.7,25.6 205.1,58.8 233.9,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M110.3,92 C133.5,65.8 143.9,44.3 162.0,44.3 C182.6,44.3 192.9,68.2 213.6,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M127.6,92 C184.2,45.4 209.3,7.3 253.3,7.3 C303.6,7.3 328.7,49.7 379.0,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M155.3,92 C199.4,55.7 219.0,26.0 253.3,26.0 C292.5,26.0 312.1,59.0 351.4,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M182.9,92 C214.6,65.9 228.7,44.6 253.3,44.6 C281.5,44.6 295.6,68.3 323.7,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M270.9,92 C322.6,44.6 345.5,5.8 385.7,5.8 C431.6,5.8 454.6,48.9 500.5,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M296.1,92 C336.4,55.0 354.4,24.8 385.7,24.8 C421.5,24.8 439.4,58.4 475.2,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M321.4,92 C350.3,65.5 363.2,43.7 385.7,43.7 C411.4,43.7 424.3,67.9 450.0,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-36.2,92 C-5.9,58.8 7.5,31.7 31.0,31.7 C57.9,31.7 71.4,61.8 98.3,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-21.4,92 C2.2,66.1 12.7,44.9 31.0,44.9 C52.0,44.9 62.5,68.5 83.5,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-6.6,92 C10.3,73.4 17.9,58.2 31.0,58.2 C46.1,58.2 53.6,75.1 68.7,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M37.2,92 C82.2,58.8 102.3,31.6 137.3,31.6 C177.4,31.6 197.4,61.8 237.5,92 Z%22 fill=%22url(%23g2)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M59.2,92 C94.4,66.1 110.0,44.9 137.3,44.9 C168.6,44.9 184.2,68.4 215.5,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M81.2,92 C106.5,73.4 117.7,58.2 137.3,58.2 C159.8,58.2 171.0,75.1 193.4,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M164.7,92 C198.9,62.5 214.1,38.4 240.6,38.4 C271.0,38.4 286.2,65.2 316.5,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M181.4,92 C208.1,69.0 219.9,50.2 240.6,50.2 C264.3,50.2 276.1,71.1 299.8,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M198.1,92 C217.2,75.5 225.7,62.0 240.6,62.0 C257.6,62.0 266.1,77.0 283.1,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M207.1,92 C244.3,60.9 260.8,35.5 289.8,35.5 C322.8,35.5 339.4,63.8 372.5,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M225.3,92 C254.3,67.8 267.2,48.0 289.8,48.0 C315.6,48.0 328.5,70.0 354.3,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M243.5,92 C264.3,74.6 273.6,60.4 289.8,60.4 C308.3,60.4 317.6,76.2 336.1,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M319.0,92 C359.4,57.6 377.4,29.4 408.8,29.4 C444.7,29.4 462.7,60.7 498.6,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M338.8,92 C370.3,65.1 384.3,43.2 408.8,43.2 C436.8,43.2 450.8,67.6 478.9,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M358.5,92 C381.2,72.7 391.2,56.9 408.8,56.9 C428.9,56.9 439.0,74.5 459.1,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-36.9,92 C-3.2,73.9 11.7,59.1 37.9,59.1 C67.8,59.1 82.7,75.6 112.7,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-20.4,92 C5.8,77.9 17.5,66.3 37.9,66.3 C61.2,66.3 72.9,79.2 96.2,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-4.0,92 C14.9,81.9 23.2,73.6 37.9,73.6 C54.6,73.6 63.0,82.8 79.8,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M38.0,92 C64.0,71.0 75.6,53.8 95.9,53.8 C119.0,53.8 130.6,72.9 153.8,92 Z%22 fill=%22url(%23g2)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M50.7,92 C71.0,75.6 80.1,62.2 95.9,62.2 C113.9,62.2 123.0,77.1 141.0,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M63.4,92 C78.0,80.2 84.5,70.6 95.9,70.6 C108.8,70.6 115.3,81.3 128.3,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M136.2,92 C164.7,74.3 177.3,59.9 199.5,59.9 C224.8,59.9 237.4,75.9 262.7,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M150.2,92 C172.3,78.2 182.2,66.9 199.5,66.9 C219.2,66.9 229.1,79.5 248.8,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M164.1,92 C180.0,82.1 187.1,74.0 199.5,74.0 C213.6,74.0 220.7,83.0 234.9,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M188.4,92 C217.0,72.6 229.7,56.7 251.9,56.7 C277.3,56.7 290.0,74.4 315.3,92 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M202.4,92 C224.7,76.9 234.6,64.5 251.9,64.5 C271.7,64.5 281.6,78.2 301.4,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M216.3,92 C232.3,81.1 239.4,72.2 251.9,72.2 C266.1,72.2 273.2,82.1 287.4,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M269.2,92 C297.4,71.4 309.9,54.5 331.8,54.5 C356.8,54.5 369.3,73.3 394.4,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M283.0,92 C304.9,75.9 314.7,62.8 331.8,62.8 C351.3,62.8 361.1,77.4 380.6,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M296.8,92 C312.5,80.5 319.5,71.0 331.8,71.0 C345.8,71.0 352.8,81.5 366.8,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M331.6,92 C367.3,72.2 383.2,56.0 410.9,56.0 C442.7,56.0 458.5,74.0 490.2,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M349.1,92 C376.9,76.6 389.3,63.9 410.9,63.9 C435.7,63.9 448.0,78.0 472.8,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M366.5,92 C386.5,80.9 395.4,71.8 410.9,71.8 C428.7,71.8 437.6,81.9 455.3,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3C/svg%3E")}
+.place:nth-child(3n) .roof{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 92%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g0%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffd3ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23a6e4ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffb5dd%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g1%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23e3d2ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23ffd0ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23bfe9ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23fff4cf%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%239ff0d8%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g2%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffc6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23aef3e2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23c3b8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffd9ef%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g3%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%238fd9ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b7a9ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%239ff0d8%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%236fc0e8%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23d6c8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%238fe6da%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g4%22 x1=%221%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffc2e2%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffe9bd%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23c9f7ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23e7c8ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23ffb0d8%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23bfe6ff%22/%3E%3C/linearGradient%3E%3Cfilter id=%22sh%22 x=%220%22 y=%220%22 width=%22100%%22 height=%22100%%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.012 .05%22 numOctaves=%222%22 seed=%2231%22 result=%22t%22/%3E%3CfeColorMatrix in=%22t%22 type=%22matrix%22 values=%221.6 0 0 0 -.25  0 1.6 0 0 -.25  0 0 1.6 0 -.25  0 0 0 0 .55%22 result=%22c%22/%3E%3CfeComposite in=%22c%22 in2=%22SourceAlpha%22 operator=%22in%22 result=%22m%22/%3E%3CfeBlend in=%22SourceGraphic%22 in2=%22m%22 mode=%22soft-light%22/%3E%3C/filter%3E%3CradialGradient id=%22mo%22 cx=%220.4%22 cy=%220.35%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffdf2%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23f3e6c4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d9c28a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M-31.3,92 C21.8,43.1 45.5,3.1 86.8,3.1 C134.1,3.1 157.7,47.5 205.0,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-5.3,92 C36.1,53.9 54.6,22.6 86.8,22.6 C123.7,22.6 142.1,57.3 179.0,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M20.7,92 C50.4,64.6 63.7,42.2 86.8,42.2 C113.3,42.2 126.5,67.1 153.0,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M117.3,92 C170.5,48.4 194.1,12.7 235.5,12.7 C282.8,12.7 306.4,52.3 353.7,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M143.3,92 C184.8,58.0 203.2,30.1 235.5,30.1 C272.4,30.1 290.8,61.1 327.7,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M169.3,92 C199.1,67.6 212.3,47.6 235.5,47.6 C262.0,47.6 275.2,69.8 301.7,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M260.5,92 C313.7,45.7 337.3,7.8 378.6,7.8 C425.8,7.8 449.4,49.9 496.6,92 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M286.5,92 C327.9,55.9 346.3,26.3 378.6,26.3 C415.4,26.3 433.8,59.1 470.6,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M312.5,92 C342.2,66.1 355.4,44.8 378.6,44.8 C405.0,44.8 418.2,68.4 444.6,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-35.1,92 C6.1,60.2 24.4,34.1 56.4,34.1 C93.0,34.1 111.3,63.1 148.0,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-14.9,92 C17.2,67.2 31.4,46.9 56.4,46.9 C85.0,46.9 99.3,69.4 127.8,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M5.2,92 C28.2,74.2 38.5,59.6 56.4,59.6 C76.9,59.6 87.2,75.8 107.7,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M14.8,92 C70.5,59.0 95.3,32.0 138.6,32.0 C188.2,32.0 212.9,62.0 262.5,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M42.0,92 C85.5,66.3 104.8,45.2 138.6,45.2 C177.3,45.2 196.6,68.6 235.2,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M69.3,92 C100.5,73.5 114.3,58.4 138.6,58.4 C166.4,58.4 180.2,75.2 208.0,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M159.1,92 C204.0,60.2 223.9,34.2 258.8,34.2 C298.7,34.2 318.7,63.1 358.6,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M181.0,92 C216.0,67.2 231.6,46.9 258.8,46.9 C289.9,46.9 305.5,69.5 336.6,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M203.0,92 C228.1,74.2 239.3,59.6 258.8,59.6 C281.2,59.6 292.3,75.8 314.7,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M277.0,92 C318.4,60.1 336.9,34.1 369.1,34.1 C405.9,34.1 424.3,63.0 461.1,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M297.3,92 C329.6,67.1 343.9,46.8 369.1,46.8 C397.8,46.8 412.1,69.4 440.9,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M317.5,92 C340.7,74.2 351.0,59.6 369.1,59.6 C389.7,59.6 400.0,75.8 420.6,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-43.2,92 C-12.7,71.8 0.9,55.3 24.6,55.3 C51.8,55.3 65.3,73.7 92.5,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-28.3,92 C-4.5,76.3 6.1,63.4 24.6,63.4 C45.8,63.4 56.4,77.7 77.5,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-13.3,92 C3.8,80.7 11.4,71.5 24.6,71.5 C39.8,71.5 47.4,81.7 62.6,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M23.5,92 C66.5,76.8 85.6,64.3 119.0,64.3 C157.1,64.3 176.2,78.1 214.4,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M44.5,92 C78.0,80.1 92.9,70.4 119.0,70.4 C148.7,70.4 163.6,81.2 193.4,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M65.5,92 C89.6,83.5 100.3,76.5 119.0,76.5 C140.3,76.5 151.0,84.2 172.4,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M117.1,92 C155.2,73.4 172.1,58.2 201.8,58.2 C235.7,58.2 252.6,75.1 286.5,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M135.7,92 C165.5,77.5 178.7,65.6 201.8,65.6 C228.2,65.6 241.4,78.8 267.9,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M154.4,92 C175.7,81.6 185.2,73.1 201.8,73.1 C220.8,73.1 230.2,82.5 249.2,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M213.9,92 C250.5,73.0 266.7,57.4 295.1,57.4 C327.6,57.4 343.9,74.7 376.4,92 Z%22 fill=%22url(%23g2)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M231.8,92 C260.3,77.2 273.0,65.0 295.1,65.0 C320.5,65.0 333.2,78.5 358.5,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M249.7,92 C270.1,81.3 279.2,72.6 295.1,72.6 C313.3,72.6 322.4,82.3 340.6,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M328.5,92 C361.7,71.0 376.4,53.8 402.2,53.8 C431.7,53.8 446.4,72.9 475.9,92 Z%22 fill=%22url(%23g2)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M344.7,92 C370.6,75.6 382.1,62.2 402.2,62.2 C425.2,62.2 436.7,77.1 459.7,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M360.9,92 C379.5,80.2 387.8,70.6 402.2,70.6 C418.7,70.6 427.0,81.3 443.5,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3C/svg%3E")}
+.roof::after{display:none}
+.sign{background:var(--pearl);border:2px solid var(--gold);border-bottom:0}
+.in{background:#fffdf7;border:2px solid var(--gold);border-top:0}
+.peek{top:-30px;z-index:3}
+.bang{box-shadow:0 0 0 1.5px var(--gold),4px 5px 0 rgba(201,192,255,.9)}
+.bang::before{background:var(--pearl);border:1px solid var(--gold)}
+.do{border:1.5px solid var(--gold)}
+.do small{color:var(--gold)}
+/* 닫힌 집: 검은 옻칠에 금선 */
+.shut .roof{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 92%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g0%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffd3ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23a6e4ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffb5dd%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g1%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%%22 stop-color=%22%23b9f6e6%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23e3d2ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23ffd0ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23bfe9ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23fff4cf%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%239ff0d8%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g2%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23d8c9ff%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffc6e6%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23fff1c2%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23aef3e2%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23c3b8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23ffd9ef%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g3%22 x1=%220.2%22 y1=%220%22 x2=%220.8%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%238fd9ee%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23b7a9ff%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%239ff0d8%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%236fc0e8%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23d6c8ff%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%238fe6da%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22g4%22 x1=%221%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%%22 stop-color=%22%23ffc2e2%22/%3E%3Cstop offset=%2220%%22 stop-color=%22%23ffe9bd%22/%3E%3Cstop offset=%2240%%22 stop-color=%22%23c9f7ea%22/%3E%3Cstop offset=%2260%%22 stop-color=%22%23e7c8ff%22/%3E%3Cstop offset=%2280%%22 stop-color=%22%23ffb0d8%22/%3E%3Cstop offset=%22100%%22 stop-color=%22%23bfe6ff%22/%3E%3C/linearGradient%3E%3Cfilter id=%22sh%22 x=%220%22 y=%220%22 width=%22100%%22 height=%22100%%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.012 .05%22 numOctaves=%222%22 seed=%225%22 result=%22t%22/%3E%3CfeColorMatrix in=%22t%22 type=%22matrix%22 values=%221.6 0 0 0 -.25  0 1.6 0 0 -.25  0 0 1.6 0 -.25  0 0 0 0 .55%22 result=%22c%22/%3E%3CfeComposite in=%22c%22 in2=%22SourceAlpha%22 operator=%22in%22 result=%22m%22/%3E%3CfeBlend in=%22SourceGraphic%22 in2=%22m%22 mode=%22soft-light%22/%3E%3C/filter%3E%3CradialGradient id=%22mo%22 cx=%220.4%22 cy=%220.35%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffdf2%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23f3e6c4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d9c28a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M-58.9,92 C-4.0,43.1 20.4,3.1 63.2,3.1 C112.0,3.1 136.5,47.5 185.3,92 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-32.1,92 C10.8,53.9 29.8,22.7 63.2,22.7 C101.3,22.7 120.4,57.3 158.5,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-5.2,92 C25.6,64.6 39.3,42.2 63.2,42.2 C90.6,42.2 104.2,67.1 131.6,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M86.0,92 C130.7,43.0 150.5,3.0 185.3,3.0 C225.0,3.0 244.8,47.5 284.5,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M107.8,92 C142.7,53.8 158.2,22.6 185.3,22.6 C216.2,22.6 231.7,57.3 262.7,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M129.7,92 C154.7,64.6 165.8,42.1 185.3,42.1 C207.5,42.1 218.6,67.1 240.8,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M156.2,92 C197.6,44.1 216.0,4.9 248.2,4.9 C285.0,4.9 303.4,48.5 340.3,92 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M176.4,92 C208.7,54.6 223.1,24.1 248.2,24.1 C276.9,24.1 291.3,58.0 320.0,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M196.7,92 C219.9,65.2 230.2,43.2 248.2,43.2 C268.8,43.2 279.1,67.6 299.8,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M248.7,92 C301.6,43.3 325.1,3.4 366.3,3.4 C413.3,3.4 436.8,47.7 483.9,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M274.6,92 C315.8,54.0 334.2,22.9 366.3,22.9 C403.0,22.9 421.3,57.4 458.0,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M300.4,92 C330.1,64.7 343.2,42.4 366.3,42.4 C392.6,42.4 405.8,67.2 432.1,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-29.1,92 C2.7,62.5 16.8,38.3 41.6,38.3 C69.8,38.3 84.0,65.2 112.2,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-13.5,92 C11.3,69.0 22.3,50.1 41.6,50.1 C63.6,50.1 74.6,71.1 96.7,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M2.0,92 C19.8,75.5 27.7,61.9 41.6,61.9 C57.4,61.9 65.3,77.0 81.1,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M45.6,92 C78.7,62.5 93.5,38.4 119.2,38.4 C148.7,38.4 163.4,65.2 192.8,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M61.8,92 C87.6,69.0 99.1,50.2 119.2,50.2 C142.2,50.2 153.7,71.1 176.6,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M78.0,92 C96.6,75.5 104.8,62.0 119.2,62.0 C135.7,62.0 143.9,77.0 160.4,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M110.9,92 C155.8,59.9 175.8,33.6 210.7,33.6 C250.7,33.6 270.6,62.8 310.6,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M132.9,92 C167.9,66.9 183.5,46.4 210.7,46.4 C241.9,46.4 257.5,69.2 288.6,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M154.8,92 C180.0,74.0 191.2,59.3 210.7,59.3 C233.1,59.3 244.3,75.6 266.6,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M193.9,92 C238.9,57.8 259.0,29.8 294.0,29.8 C334.0,29.8 354.0,60.9 394.1,92 Z%22 fill=%22url(%23g3)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M215.9,92 C251.1,65.3 266.7,43.5 294.0,43.5 C325.2,43.5 340.8,67.7 372.1,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M237.9,92 C263.2,72.8 274.4,57.2 294.0,57.2 C316.4,57.2 327.6,74.6 350.0,92 Z%22 fill=%22url(%23g4)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M308.4,92 C343.9,57.6 359.6,29.4 387.1,29.4 C418.6,29.4 434.4,60.7 465.9,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M325.7,92 C353.4,65.2 365.7,43.2 387.1,43.2 C411.7,43.2 424.0,67.6 448.5,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M343.1,92 C362.9,72.7 371.7,57.0 387.1,57.0 C404.8,57.0 413.6,74.5 431.2,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-36.7,92 C-7.6,75.7 5.3,62.4 28.0,62.4 C53.9,62.4 66.8,77.2 92.7,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M-22.5,92 C0.2,79.3 10.3,68.9 28.0,68.9 C48.2,68.9 58.3,80.4 78.5,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M-8.2,92 C8.1,82.9 15.3,75.4 28.0,75.4 C42.5,75.4 49.8,83.7 64.3,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M16.9,92 C50.6,72.8 65.6,57.1 91.8,57.1 C121.7,57.1 136.7,74.5 166.7,92 Z%22 fill=%22url(%23g2)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M33.4,92 C59.7,77.0 71.3,64.8 91.8,64.8 C115.2,64.8 126.8,78.4 150.2,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M49.9,92 C68.7,81.2 77.1,72.5 91.8,72.5 C108.6,72.5 117.0,82.2 133.7,92 Z%22 fill=%22url(%23g3)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M114.1,92 C142.8,75.0 155.6,61.0 178.0,61.0 C203.6,61.0 216.4,76.5 242.0,92 Z%22 fill=%22url(%23g1)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M128.1,92 C150.6,78.7 160.6,67.9 178.0,67.9 C198.0,67.9 208.0,79.9 227.9,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M142.2,92 C158.3,82.5 165.5,74.7 178.0,74.7 C192.4,74.7 199.5,83.3 213.9,92 Z%22 fill=%22url(%23g2)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M180.3,92 C214.4,71.1 229.5,54.0 256.0,54.0 C286.2,54.0 301.4,73.0 331.6,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M197.0,92 C223.5,75.7 235.3,62.4 256.0,62.4 C279.6,62.4 291.4,77.2 315.0,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M213.6,92 C232.7,80.3 241.1,70.7 256.0,70.7 C272.9,70.7 281.4,81.4 298.4,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M281.0,92 C310.5,73.2 323.5,57.8 346.5,57.8 C372.7,57.8 385.8,74.9 412.0,92 Z%22 fill=%22url(%23g4)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M295.4,92 C318.4,77.3 328.6,65.3 346.5,65.3 C366.9,65.3 377.1,78.7 397.6,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M309.8,92 C326.3,81.5 333.6,72.9 346.5,72.9 C361.1,72.9 368.5,82.4 383.1,92 Z%22 fill=%22url(%23g0)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M348.1,92 C377.7,74.3 390.9,59.7 413.9,59.7 C440.2,59.7 453.3,75.9 479.6,92 Z%22 fill=%22url(%23g0)%22 stroke=%22%23e8c977%22 stroke-width=%222.2%22 filter=%22url(%23sh)%22/%3E%3Cpath d=%22M362.6,92 C385.7,78.2 395.9,66.8 413.9,66.8 C434.4,66.8 444.7,79.4 465.2,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3Cpath d=%22M377.1,92 C393.6,82.1 401.0,73.9 413.9,73.9 C428.6,73.9 436.0,83.0 450.7,92 Z%22 fill=%22url(%23g1)%22 fill-opacity=%22.55%22 stroke=%22%23f1dca0%22 stroke-width=%221.1%22/%3E%3C/svg%3E");filter:saturate(.75) brightness(.8)}
+.shut .in{background:#08070f;border-color:var(--gold);background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 37% 62%,#cfe 99%,transparent),radial-gradient(1.4px 1.4px at 68% 27%,#fff 99%,transparent),radial-gradient(1px 1px at 86% 74%,#fdf 99%,transparent),radial-gradient(1px 1px at 52% 88%,#fff 99%,transparent),radial-gradient(1.6px 1.6px at 24% 44%,#bff 99%,transparent),radial-gradient(.8px .8px at 77% 52%,#fff 99%,transparent),radial-gradient(.8px .8px at 6% 80%,#fff 99%,transparent);background-size:190px 190px}
+.shut .seal{border:2px solid var(--pink)}
+.doors button{border:2px solid var(--gold)}
+.doors button img{filter:brightness(.5) saturate(1.1)}
+.doors button span{background:#08070f;border-top:1.5px solid var(--gold)}
+.doors button b{background:linear-gradient(180deg,#f6e3a6,#c9a54f);height:10px}
+.doors button::after{border-color:var(--gold);background:var(--pearl);margin-top:-10px}
+.cd div{border-color:var(--gold)}
+.player{background:#08070f;border-top:1.5px solid var(--gold)}
+.foot{color:var(--gold)}
+
+#autobar{position:fixed;left:50%;top:0;transform:translate(-50%,-110%);width:100%;max-width:480px;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#08070f;color:#fff;border-bottom:1.5px solid var(--gold);font-weight:900;font-size:13.5px;transition:transform .3s}
+#autobar.on{transform:translate(-50%,0)}
+#autobar button{flex:none;padding:7px 14px;background:var(--pearl);color:var(--deep);font-weight:900;font-size:13px;border:1.5px solid var(--gold)}
+.place.now .house{filter:drop-shadow(0 0 18px rgba(255,241,194,.95))}
+
+.how{list-style:none;background:#0c0a22;color:#fff;border:2px solid var(--gold);border-top:0;border-bottom:0;padding:12px 14px 10px;font-size:13.5px;font-weight:700;line-height:1.5}
+.how li{display:flex;gap:9px;align-items:flex-start;margin-bottom:5px}
+.how b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--pearl);color:var(--deep);border:1.5px solid var(--gold);font-family:var(--disp);font-weight:400;font-size:13px;display:flex;align-items:center;justify-content:center}
+.wholab{position:relative;z-index:1;text-align:center;font-size:11.5px;font-weight:900;color:var(--deep);padding-top:6px;margin-bottom:-4px;opacity:.75}
+.stage .mic{display:none}
+.stage.live .mic{display:block}
+
+.sheets{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.sheets>*{flex:none;scroll-snap-align:center}
+.sheets img{height:300px;width:auto;max-width:none;border:1.5px solid var(--gold);background:#fff}
+/* 전신 인형 */
+.stage .doll{width:38%;bottom:6%}
+.stage .doll::after{display:none}
+
+.qr{display:flex;gap:14px;align-items:center;margin-top:18px;padding:12px;border:2px solid var(--gold);background:#fff}
+.qr img{width:128px;height:128px;flex:none}
+.qr span{font-size:13.5px;font-weight:700;line-height:1.5}
+.qr b{display:block;font-family:var(--disp);font-weight:400;font-size:20px;color:var(--deep)}
+.bang.qrb{display:flex;gap:12px;align-items:center}
+.bang.qrb img{width:84px;height:84px;flex:none}
+.pan .row.gaksi{background:var(--pearl)}
+.peek{width:62px;top:-104px;right:14px;z-index:3;transform:rotate(4deg)}
+.peek.l{left:18px;right:auto}
+
+/* 올릴 때: 아직 안 채운 칸은 숨긴다 */
+.todo{display:none!important}
+.row:has(.todo),dl.info>div:has(.todo),dl.cast>div:has(.todo),p.note:has(.todo),p:has(>.todo:only-child),li:has(>.todo:only-child){display:none!important}
+.done .qr,.done .qrb{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- 어귀 -->
+<div class="gate" id="gate">
+  <div class="door" id="door"><i></i><i></i></div>
+  <div class="talk">
+    <small>마을 어귀 · 지금 당신은 곰뱅이쇠</small>
+    <h1>스탠드업 × 꼭두각시</h1>
+    <p id="gtxt">남사당패에는 곰뱅이쇠라는 역할이 있어요. 마을에 먼저 들어가서 물어보는 사람.</p>
+    <div class="ans" id="gans"></div>
+    <button class="ask" id="gask">“여기서 좀 놀아도 됩니까”</button>
+    <button class="skip" id="gskip">그냥 들어가기</button>
+  </div>
+</div>
+
+<div class="app">
+  <div class="head">
+    <small>수림문화재단 전통예술 기획자 창작랩 · 프로그램북</small>
+    <h1>스탠드업<i>×</i>꼭두각시</h1>
+    <p>오래된 코미디와 요즘 코미디 · 12.11 금 19:30 / 12.12 토 15:00 · 김희수아트센터 SPACE1</p>
+    <div id="autobar"><span id="autotxt">자동으로 도는 중</span><button id="autostop">멈추기</button></div>
+    <div class="tour"><button id="auto">자동으로 한 바퀴</button><button id="walk">내가 걸어서 보기 ↓</button></div>
+    <div class="jump"><a href="#p1">방 붙은 벽</a><a href="#p2">박첨지네 집</a><a href="#p3">놀이판</a><a href="#p4">구경거리</a><a href="#p5">닫힌 집</a><a href="#p6">모이는 자리</a><a href="https://www.instagram.com/gaksi.comedy/" target="_blank" rel="noopener">각시 코미디 ↗</a></div>
+  </div>
+
+  <div class="road">
+
+    <!-- 1 방 붙은 벽 -->
+    <section class="place" id="p1"><div class="mark">1</div>
+      <div class="house" style="--t:var(--yel)">
+        <div class="roof"></div>
+        <div class="sign"><h2>방 붙은 벽</h2><span>공연 안내는<br>여기 다 있습니다</span></div>
+        <div class="in"><div class="bangs">
+          <button class="bang w" data-room="show" style="--r:-.5deg"><small>공연</small><b>2026.12.11.(금) 19:30<br>2026.12.12.(토) 15:00</b><p>김희수아트센터 SPACE1 · 70분 · 12세 이상</p><span class="go2">소개글 펼치기 →</span></button>
+          <button class="bang" data-room="order" style="--r:1deg;--tp:var(--mint)"><small>순서</small><b>김보은<br>고은별<br>박용화<br>최샘이</b><span class="go2">펼치기 →</span></button>
+          <button class="bang" data-room="people" style="--r:-1.2deg;--tp:var(--peri)"><small>만든 사람들</small><b>기획 최샘이</b><p>출연 박용화 김보은 고은별 최샘이</p><span class="go2">모두 보기 →</span></button>
+          <a class="bang w qrb" href="https://naver.me/5fdtS1AF" target="_blank" rel="noopener" style="--r:-.5deg;--tp:var(--pink)"><img src="m/qr_ticket.png" alt="예매 QR"><span><small>예매</small><b>관람료 무료 (예약)</b><span class="go2">네이버 예약 열기 →</span></span></a>
+          <button class="bang w" data-room="chars" style="--r:.6deg;--tp:var(--yel)"><small>캐릭터 설명</small><b>박첨지 · 꼭두각시 · 덜머리집 · 홍동지</b><span class="go2">인형 보기 →</span></button>
+          <button class="bang" data-room="guide" style="--r:.8deg;--tp:var(--yel)"><small>관람 안내</small><p>촬영·녹음 불가<br>음식물 반입 불가<br><strong>주차 불가 · 대중교통</strong><br>고려대역 3번 출구 10분</p><span class="go2">모두 보기 →</span></button>
+          <button class="bang" data-room="months" style="--r:-.8deg;--tp:var(--pink)"><small>과정</small><b>여섯 달</b><p>05.22 → 12.12</p><span class="go2">날짜별로 →</span></button>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 2 박첨지네 집 -->
+    <section class="place" id="p2"><div class="mark">2</div>
+      <div class="house" style="--t:var(--pink)">
+        <img class="peek" src="m/d_bak.png" alt="">
+        <div class="roof"></div>
+        <div class="sign"><h2>박첨지네 집</h2><span>원전<br>꼭두각시 거리</span></div>
+        <div class="in">
+          <p>집 나갔던 큰마누라가 돌아왔더니, 영감에게 작은 마누라가 있다.</p>
+          <button class="do" data-room="origin"><small>읽어 보기</small>원전 다섯 장면</button>
+          <button class="do" data-room="segan" style="background:var(--red)"><small>해 보기 · 넷째 장면</small>세간 나누기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 놀이판 -->
+    <section class="place" id="p3"><div class="mark">3</div>
+      <div class="house" style="--t:var(--mint)">
+        <div class="roof"></div>
+        <div class="sign"><h2>놀이판</h2><span>인형이 내 대신<br>무대에 섭니다</span></div>
+        <ol class="how"><li><b>1</b>아래 이름을 눌러 인형을 고른다</li><li><b>2</b>이름 있는 천(포장)을 위로 밀면 인형이 올라온다</li><li><b>3</b>한마디를 쓰면 인형이 대신 말한다</li></ol>
+        <div class="stage" id="stage">
+          <div class="light"></div>
+          <div class="neon">스탠드업<i>×</i>꼭두각시</div>
+          <div class="say"><p id="say"></p></div>
+          <div class="doll" id="doll"><img id="dimg" src="m/d_kkok.png" alt=""></div>
+          <div class="mic"></div>
+          <div class="sanb" id="sanb">얼씨구!<small>산받이</small></div>
+          <div class="tip" id="tip">▲ 포장을 잡고 위로 밀어 인형을 올리세요</div>
+          <div class="pojang" id="pojang"><div class="wholab">인형 고르기</div><div class="who" id="who"></div></div>
+        </div>
+        <div class="in">
+          <div class="two bef">
+            <button class="do" data-room="write"><small>조크 쓰기</small>인형에게 한마디 시키기</button>
+            <button class="do" id="nodbtn" style="background:var(--wood);color:var(--deep)"><small style="color:var(--deep)">인형 움직이기</small>고개 끄덕이기</button>
+          </div>
+          <div class="two aft">
+            <button class="do" id="eol" style="background:var(--yel);color:var(--deep)"><small style="color:var(--red)">산받이 되기</small>얼씨구! <span id="eoln"></span></button>
+            <button class="do" id="share"><small>친구에게</small>이 무대 보내기</button>
+            <button class="do" data-room="write" style="grid-column:1/-1;background:var(--red)">나도 한마디 하기</button>
+          </div>
+          <div class="msg" id="msg"></div>
+          <p style="margin-top:14px;font-weight:900;font-size:13px">장구 쳐 보기 · 누르면 소리가 납니다</p>
+          <div class="jang"><button data-j="덩">덩</button><button data-j="쿵">쿵</button><button data-j="덕">덕</button></div>
+          <div class="jlog" id="jlog"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 구경거리 -->
+    <section class="place" id="p4"><div class="mark">4</div>
+      <div class="house" style="--t:var(--peri)">
+        <img class="peek l" src="m/d_deol.png" alt="">
+        <div class="roof"></div>
+        <div class="sign"><h2>구경거리</h2><span>여섯 달 동안<br>만든 것</span></div>
+        <div class="in"><div class="shelf">
+          <button data-room="reels"><img loading="lazy" src="m/sc_3_1.jpg" alt=""><span>릴스 12편</span></button>
+          <button data-room="songs" class="txt" style="--tt:var(--mint)">노래와<br>뮤직<br>비디오</button>
+          <button data-room="sheets"><img loading="lazy" src="m/tz_2.jpg" alt=""><span>캐릭터 시트</span></button>
+          <button data-room="all"><img loading="lazy" src="m/tz_3.jpg" alt=""><span>인형 스물넷</span></button>
+          <a class="txt" style="--tt:var(--yel)" href="https://play.survivingtraditions.com/">덜미<br>게임</a>
+          <a class="txt" style="--tt:var(--pink);font-size:15px" href="https://www.instagram.com/gaksi.comedy/">@gaksi<br>.comedy</a>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 5 닫힌 집 -->
+    <section class="place" id="p5"><div class="mark">5</div>
+      <div class="house shut" id="shut">
+        <div class="roof"></div>
+        <div class="in">
+          <div class="seal" id="seal">스포<br>금지</div>
+          <h3>닫힌 집<br>네 채</h3>
+          <p id="lockmsg" style="font-size:13.5px;margin-top:6px">공연이 끝나고 오픈됩니다.</p>
+          <p class="cdlab" id="cdlab">문 열리기까지</p>
+          <div class="cd" id="cd" style="margin-top:6px"><div><strong id="cD">0</strong><em>일</em></div><div><strong id="cH">00</strong><em>시간</em></div><div><strong id="cM">00</strong><em>분</em></div><div><strong id="cS">00</strong><em>초</em></div></div>
+          <div class="doors"><button data-door="1" style="--t:var(--pink)"><img src="m/who_1.jpg" alt=""><b></b><span>무슨 얘기를 했을까요</span></button><button data-door="2" style="--t:var(--mint)"><img src="m/who_2.jpg" alt=""><b></b><span>무슨 얘기를 했을까요</span></button><button data-door="3" style="--t:var(--peri)"><img src="m/who_3.jpg" alt=""><b></b><span>무슨 얘기를 했을까요</span></button><button data-door="4" style="--t:var(--yel)"><img src="m/who_4.jpg" alt=""><b></b><span>무슨 얘기를 했을까요</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 모이는 자리 -->
+    <section class="place" id="p6"><div class="mark">6</div>
+      <div class="house" style="--t:var(--yel)">
+        <img class="peek" src="m/d_hong.png" alt="">
+        <div class="roof"></div>
+        <div class="sign"><h2>모이는 자리</h2><span><span class="todo">[글은 SEMI가]</span></span></div>
+        <div class="in pan">
+          <a class="row gaksi" href="https://www.instagram.com/gaksi.comedy/" target="_blank" rel="noopener"><b>각시 코미디</b><span>@gaksi.comedy 인스타그램</span></a>
+          <a class="row" href="#"><b>모이기</b><span class="todo">[입력: 모임 신청 링크]</span></a>
+          <a class="row" href="#"><b>커피챗</b><span class="todo">[입력: 커피챗 신청 링크]</span></a>
+          <a class="row" href="#"><b>후원</b><span class="todo">[입력: 은행 · 계좌번호 · 예금주]</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="foot">주최/후원 수림문화재단 · 주관 최샘이<br>수림문화재단 전통예술 기획자 창작랩</div>
+</div>
+
+<div class="room" id="room"><div class="dim"></div>
+  <div class="sheet"><header><b id="rt"></b><button id="rx">닫기</button></header><div class="body" id="rb"></div></div>
+</div>
+
+<div class="player" id="player"><div class="prog" id="prog"></div>
+  <button class="pp" id="pp" aria-label="재생"></button>
+  <div class="t"><b id="pt">천리강산 구경가세</b><span id="ps">박첨지 · 눌러서 듣기</span></div>
+  <button class="nx" id="nx">다음 곡</button>
+</div>
+<audio id="au" preload="none"></audio>
+
+<script src="data.js"></script>
+<script>
+var M='m/',D='m/';
+var OPEN_AT=new Date('2026-12-12T15:00:00+09:00');   /* 토요일 3시 */
+var DOLLS={bak:['박첨지','--yel'],kkok:['꼭두각시','--pink'],deol:['덜머리집','--peri'],hong:['홍동지','--mint']};
+var SEEDS=['박첨지에게 한마디','오늘 내가 받은 부러진 숟갈'];   /* 말머리(임시) */
+/* 원전(조문식 2002) 17쪽 세간 노래 그대로. a=큰 마누라(꼭두각시), b=작은 마누라(덜머리집) */
+var SEGAN=['옥농','부러진 숟갈','장농','반다지','깨진 매운 잿독','자개 함농','귀다지','앞뜰 논 천석지기','뒷뜰 논 천석지기','개똥밭 사흘갈이','상상봉 묵은밭 서되지기 구팅이'];
+var SEGAN_WON={a:['부러진 숟갈','깨진 매운 잿독','상상봉 묵은밭 서되지기 구팅이'],b:['옥농','장농','반다지','자개 함농','귀다지','앞뜰 논 천석지기','뒷뜰 논 천석지기','개똥밭 사흘갈이']};
+var SONGS=[{id:'yuram',t:'천리강산 구경가세',w:'박첨지',f:M+'s_yuram.mp3'},{id:'ttak',t:'딱 맞아',w:'덜머리집',f:M+'s_ttak.mp3'},{id:'hong',t:'홍동지',w:'홍동지',f:M+'s_hong.mp3'}];
+var MV=[{t:'천리강산 구경가세',f:M+'mv_yuram.mp4'},{t:'딱 맞아',f:M+'mv_ttak.mp4'}];
+var REELS=['광고 끝나고 나옵니다','영감 찾는 중','오답 노래방','착장 평가','디스전','모르는 척','상견례','벼락인사','세간 정산','각시 퇴장','그 후','목격담'];
+var SCENES=['여러 해 만에 만난 영감과 할멈','작은 집, 작은 마누라, 마늘 한 접','덜머리집 등장, 벼락 인사','세간 나누기','노자 돈 천 냥, 그리고 박첨지의 눈물'];
+var MONTHS=[['05.22','고은별·김보은과 처음 만났다.'],['08.18','두산아트센터, 판소리 고수 이향하 강연.'],['08.28','“9월 세미나 → 10월 워크숍 → 11월 엮기 → 12월 공연”, 일정만 정했다.'],['09.02','박용화에게 꼭두각시놀음의 역사와 구조를 배웠다.'],['09.09','박용화·고은별·김보은과 다시 만났다.'],['09.16','넷이 모인 대본 세미나 — 읽지는 못하고 떠들었다.'],['09.23','넷이 대본을 유람거리부터 꼭두각시 거리까지 처음으로 같이 읽었다.'],['10.07','용산도시기억전시관 세미나실에서 넷이 과제를 발표했다.'],['10.14','전수교육관에서 과제 2차 발표. 처음으로 인물에 살이 붙었다.'],['10.21','수림 1층에서 1인극 대본 과제를 들고 모였다.'],['10.28','정동에서 세 번째 대본 과제를 읽고, 저녁엔 넷이 〈꼭두각, 시간놀음〉을 함께 봤다.'],['11.04','넷이 각자 쓴 초안을 들고 와 소리 내어 읽었다.'],['11.11','넷이 고쳐 온 글을 다시 읽었다.'],['11.25','잠시 쉬었다가 다시 모였다.'],['11.30','처음으로 넷의 글을 순서대로 이어 읽기 시작했다. 장구가 무대에 놓였고, 노래가 붙었다.'],['12.11–12','공연. 김희수아트센터 SPACE1.']];
+
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var stage=$('#stage'),doll=$('#doll'),say=$('#say'),room=$('#room'),rb=$('#rb'),rt=$('#rt'),au=$('#au'),player=$('#player');
+var cur='kkok',line='',timer=[],songI=0;
+function fig(src,cap,isV){return '<figure>'+(isV?'<video src="'+src+'#t=0.6" controls playsinline preload="metadata"></video>':'<img loading="lazy" src="'+src+'" alt="">')+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>'}
+function songBtn(s){return '<button class="play" data-song="'+s.id+'"><i></i><div><b>'+s.t+'</b><span>'+s.w+'</span></div></button>'}
+/* 출연자 사진 짝: 포스터 자리 번호 1 위 왼쪽 / 2 위 오른쪽 / 3 아래 왼쪽 / 4 아래 오른쪽. 0 = 아직 확인 안 됨 */
+var WHO={'김보은':1,'고은별':2,'박용화':3,'최샘이':4};
+function whoAll(){return Object.keys(WHO).every(function(k){return WHO[k]>0})}
+function act(n,role,name,dollN,img,col,d,p){img='';d='';var ph=WHO[name]?'<figure class="ph"><img loading="lazy" src="m/who_'+WHO[name]+'.jpg" alt="'+name+'"></figure>':'';if(ph)return '<div class="act" style="--t:var('+col+')"><div class="bar"><div class="n">'+n+'</div><div class="w"><small>'+role+'</small><b>'+name+'</b>'+(dollN?'<em>'+dollN+'</em>':'')+'</div></div>'+ph+'<p>'+p+'</p></div>';return '<div class="act" style="--t:var('+col+')"><div class="bar"><div class="n">'+n+'</div><div class="w"><small>'+role+'</small><b>'+name+'</b>'+(dollN?'<em>'+dollN+'</em>':'')+'</div></div>'+(img?'<figure><img loading="lazy" src="'+M+img+'" alt=""></figure>':'')+''+(d?'<p class="d">'+d+'</p>':'')+'<p>'+p+'</p></div>'}
+
+/* ── 어귀: 곰뱅이 ── */
+(function(){var g=$('#gate'),step=0;
+ function enter(){g.classList.add('gone');try{sessionStorage.setItem('gom','1')}catch(e){}setTimeout(function(){g.style.display='none'},900)}
+ var shared=/[#&]j=/.test(location.hash),seen=false;try{seen=sessionStorage.getItem('gom')}catch(e){}
+ if(shared||seen||/[?&]in/.test(location.search)){g.style.display='none';return}
+ $('#gask').onclick=function(){var d=$('#door'),a=$('#gans');
+  if(step==0){step=1;d.classList.remove('knock');void d.offsetWidth;d.classList.add('knock');$('#gtxt').textContent='마을 높은 사람이 나와서 한마디 합니다.';
+   setTimeout(function(){a.textContent='“된다”';a.classList.add('on');$('#gask').textContent='“야, 곰뱅이 텄다!”';$('#gskip').style.display='none'},700)}
+  else{enter()}};
+ $('#gskip').onclick=enter})();
+
+/* ── 방(榜)과 종이 ── */
+var ROOMS={
+ show:function(){return ['공연','<p class="lead">꼭두각시놀음은 원래 판마다, 노는 사람마다 이야기가 달랐다. 그런데 지금 남은 대본은 단 하나. 이수자와 스탠드업 코미디언, 기획자가 마이크를 잡고 이 하나뿐인 대본을 다각도로 깐다. 그리고 <b>쫓겨난 꼭두각시의 그다음 이야기</b>로 새 대본을 쓴다. 무엇에 웃을지는 관객이 정한다.</p><dl class="info"><div><dt>일시</dt><dd><b>2026.12.11.(금) 19:30</b><br><b>2026.12.12.(토) 15:00</b></dd></div><div><dt>장소</dt><dd><b>김희수아트센터 SPACE1</b><br>서울시 동대문구 홍릉로 118</dd></div><div><dt>시간</dt><dd>러닝타임 70분 · 관람연령 12세 이상</dd></div><div><dt>기획의 글</dt><dd><span class="todo">[SEMI가 쓰는 칸]</span></dd></div></dl><a class="qr" href="https://naver.me/5fdtS1AF" target="_blank" rel="noopener"><img src="m/qr_ticket.png" alt="예매 QR"><span><b>관람료 무료 (예약)</b>QR을 누르면 네이버 예약이 열립니다 →</span></a><img src="'+M+'poster.jpg" alt="포스터" style="margin-top:22px">']},
+ order:function(){return ['순서',(whoAll()?'':'<figure style="margin:0 -20px 18px"><img src="'+M+'poster_top.jpg" alt="출연자 네 사람"></figure>')+
+  act(1,'스탠드업 코미디언','김보은','꼭두각시','tz_1.jpg','--pink','꼭두각시: 박첨지의 큰 마누라. 영감을 찾아 삼천리를 헤매다 돌아온다.','스탠드업 코미디언 김보은이 꼭두각시 쪽에서 마이크를 잡습니다.')+
+  act(2,'스탠드업 코미디언','고은별','덜머리집','tz_2.jpg','--peri','덜머리집: 박첨지가 새로 얻은 작은 마누라. "용산 삼개 덜머리집"','스탠드업 코미디언 고은별이 덜머리집 쪽에서 마이크를 잡습니다.')+
+  act(3,'꼭두각시놀음 이수자','박용화','홍동지','tz_4.jpg','--mint','홍동지: 박첨지의 조카. 온몸이 붉고, 벗은 몸으로 다닌다.','꼭두각시놀음 이수자 박용화가 홍동지 쪽에서 마이크를 잡습니다.')+
+  act(4,'기획 · 출연','최샘이','','','--yel','무엇에 웃을지는 관객이 정합니다.','<span class="todo">[이 칸 문장은 SEMI가 정합니다]</span>')+
+  '<p class="note"><span class="todo">[입력: 출연자별 약력 · 한마디]</span></p>']},
+ chars:function(){var c=[['bak','tz_3.jpg','박첨지','영감','--yel'],['kkok','tz_1.jpg','꼭두각시','박첨지의 큰 마누라. 영감을 찾아 삼천리를 헤매다 돌아온다.','--pink'],['deol','tz_2.jpg','덜머리집','박첨지가 새로 얻은 작은 마누라. "용산 삼개 덜머리집"','--peri'],['hong','tz_4.jpg','홍동지','박첨지의 조카. 온몸이 붉고, 벗은 몸으로 다닌다.','--mint']];
+  return ['캐릭터 설명','<p class="note" style="margin-bottom:14px">캐릭터 시트는 옆으로 밀어 보세요. 누르면 크게 열립니다.</p>'+c.map(function(x){return '<div class="act" style="--t:var('+x[4]+')"><div class="bar"><div class="w"><b>'+x[2]+'</b></div></div><p class="d" style="margin:0 0 10px">'+x[3]+'</p><div class="sheets"><a href="m/sheet_'+x[0]+'_wood.jpg" target="_blank"><img loading="lazy" src="m/sheet_'+x[0]+'_wood.jpg" alt="'+x[2]+' 캐릭터 시트"></a><a href="m/sheet_'+x[0]+'_illust.jpg" target="_blank"><img loading="lazy" src="m/sheet_'+x[0]+'_illust.jpg" alt="'+x[2]+' 캐릭터 시트 일러스트"></a><img loading="lazy" src="'+M+x[1]+'" alt=""></div></div>'}).join('')+'<p class="note">원전: 조문식 정리 『꼭두각시인형극 대본』(2002)</p>']},
+ origin:function(){var h='<p class="lead">꼭두각시놀음 박첨지 마당의 셋째 거리, 꼭두각시 거리.<br>집 나갔던 큰마누라가 돌아왔더니, 영감에게 작은 마누라가 있다.</p><h4>다섯 장면 · 옆으로 넘기기 →</h4><div class="swipe">';
+  SCENES.forEach(function(s,i){h+=fig(M+'sc_'+(i+1)+'_1.jpg',(i+1)+'. '+s)+fig(M+'sc_'+(i+1)+'_2.jpg','')});
+  return ['원전 꼭두각시 거리',h+'</div><dl class="cast"><div><dt>박첨지</dt><dd>영감</dd></div><div><dt>꼭두각시</dt><dd>박첨지의 큰 마누라. 영감을 찾아 삼천리를 헤매다 돌아온다.</dd></div><div><dt>덜머리집</dt><dd>박첨지가 새로 얻은 작은 마누라. "용산 삼개 덜머리집"</dd></div><div><dt>산받이</dt><dd>인형과 말을 주고받는 사람</dd></div><div><dt>대잡이</dt><dd>인형을 드는 사람</dd></div></dl><p class="note">원전: 조문식 정리 『꼭두각시인형극 대본』(2002)</p>']},
+ people:function(){return ['만든 사람들','<dl class="cr"><dt>기획</dt><dd>최샘이</dd><dt>출연</dt><dd>박용화 김보은 고은별 최샘이</dd><dt>무대감독</dt><dd>이지음</dd><dt>조명감독</dt><dd>조현산</dd><dt>음향감독</dt><dd>조현산</dd><div class="g"></div><dt>기술감독</dt><dd>레드컴퍼니</dd><dt>협력운영</dt><dd>유인경, 이도연, 한지윤, 김수연, 김지민</dd><dt>티켓/하우스</dt><dd>국설당</dd><dt>사진촬영</dt><dd>제우스포토</dd><dt>영상촬영</dt><dd>602스튜디오</dd><div class="g"></div><dt>주최/후원</dt><dd>수림문화재단</dd><dt>주관</dt><dd>최샘이</dd></dl><p class="note">수림문화재단 전통예술 기획자 창작랩</p><p class="note"><span class="todo">[확인: 무대감독 · 음향 이름]</span></p>']},
+ guide:function(){return ['관람 안내','<ul class="notes"><li>러닝타임 70분 · 관람연령 12세 이상</li><li>공연 중 사진, 영상 촬영과 녹음은 할 수 없습니다.</li><li>토요일 공연에는 공연 실황 촬영이 있습니다. 공연 관람에 참고부탁드립니다.</li><li>객석에는 음식물을 가지고 들어갈 수 없습니다.</li><li><b>인근 지역 공사로 주차 공간이 없습니다. 꼭 대중교통을 이용해 주세요.</b> (6호선 고려대역 3번 출구에서 걸어서 10분) <a href="https://m.site.naver.com/2mQHX" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">김희수아트센터 주차 안내 보기</a></li><li>공연장에서 네이버 예약 내역을 확인한 뒤 입장합니다. 늦게 오시면 현장 안내에 따라 입장합니다.</li></ul>']},
+ months:function(){return ['여섯 달','<ul class="tl">'+MONTHS.map(function(m){return '<li><b>'+m[0]+'</b><span>'+m[1]+'</span></li>'}).join('')+'</ul>']},
+ reels:function(){var h='<p class="hintr">옆으로 넘기기 →</p><div class="swipe">';REELS.forEach(function(t,i){var n=('0'+(i+1)).slice(-2);h+=fig(M+'reel_'+n+'.mp4',n+' '+t,1)});
+  return ['릴스 12편',h+'</div><a class="big-link" href="https://www.instagram.com/gaksi.comedy/">@gaksi.comedy<span>instagram.com/gaksi.comedy</span></a>']},
+ songs:function(){return ['노래와 뮤직비디오','<h4>노래 세 곡</h4>'+SONGS.map(songBtn).join('')+'<h4>뮤직비디오 · 옆으로 넘기기 →</h4><div class="swipe">'+MV.map(function(m){return fig(m.f,m.t,1)}).join('')+'</div>']},
+ sheets:function(){var h='';['bak','kkok','deol','hong'].forEach(function(k){h+='<h4>'+DOLLS[k][0]+' · 옆으로 넘기기 →</h4><div class="swipe w">'+fig(M+'sheet_'+k+'_wood.jpg','')+fig(M+'sheet_'+k+'_illust.jpg','')+'</div>'});return ['캐릭터 시트',h]},
+ all:function(){var h='<p>인형을 누르면 이름과 대본 한마디가 나옵니다.</p><div class="grid24">';(window.CARDS||[]).forEach(function(c,i){h+='<button data-card="'+i+'"><img loading="lazy" src="'+M+c.im+'" alt="'+c.n+'"></button>'});
+  return ['인형 스물넷',h+'</div><div class="one" id="one"></div><a class="big-link" href="https://play.survivingtraditions.com/card/">덕담 한 장 뽑기<span>play.survivingtraditions.com/card</span></a>']},
+ write:function(){return ['한마디 하기','<p>지금 올라와 있는 인형: <b>'+DOLLS[cur][0]+'</b> (놀이판 포장에서 바꿀 수 있습니다)</p><h4>한마디 쓰기</h4><textarea id="txt" maxlength="140" placeholder="여기에 씁니다. 줄을 바꾸면 인형이 한 박자 쉽니다."></textarea><div class="cnt"><span id="cnt">0</span> / 140</div><div class="seeds">'+SEEDS.map(function(s){return '<button data-seed="'+s+'">'+s+'</button>'}).join('')+' <span class="todo">[말머리 임시]</span></div><button class="big-link" id="go" disabled>놀이판에 올리기</button>']},
+ segan:function(){sg={i:0,a:[],b:[]};return ['세간 나누기','<div class="segan" id="segan"></div>']},
+ door:function(){return ['열린 집','<p id="storybox">여는 중…</p>']}
+};
+function openRoom(k){var r=ROOMS[k]();rt.textContent=r[0];rb.innerHTML=r[1];rb.scrollTop=0;room.classList.add('on');document.body.style.overflow='hidden';
+ if(k=='segan')drawSegan();syncPlay();history.pushState({r:k},'')}
+function closeRoom(){$$('video',rb).forEach(function(v){v.pause()});room.classList.remove('on');document.body.style.overflow=''}
+window.addEventListener('popstate',closeRoom);
+
+/* ── 세간 나누기 ── */
+var sg;
+function drawSegan(){var el=$('#segan');if(!el)return;
+ function pile(o){o=o||sg;return '<div class="piles"><div style="--t:var(--pink)"><b>꼭두각시</b><ul>'+o.a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div style="--t:var(--peri)"><b>덜머리집</b><ul>'+o.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>'}
+ if(sg.i<SEGAN.length){el.innerHTML='<p>박첨지네 세간입니다. 하나씩 누구에게 줄지 정하세요.</p><div class="item">'+SEGAN[sg.i]+'</div><div class="to"><button data-sg="a"><img src="'+D+'d_kkok.png" alt="">꼭두각시에게</button><button data-sg="b"><img src="'+D+'d_deol.png" alt="">덜머리집에게</button></div><p class="left">'+(sg.i+1)+' / '+SEGAN.length+'</p>'+pile()}
+ else{el.innerHTML='<p class="lead">내가 나눈 세간</p>'+pile()+'<p class="lead" style="margin-top:22px">박첨지가 나눈 세간</p>'+pile(SEGAN_WON)+'<p class="note">박첨지는 “은행 저울로 단 듯이 꼭같이 노나줄테이니 잘 들어 보거라” 하고 이렇게 나눴습니다. (원전 꼭두각시 거리)</p><button class="big-link" data-room2="origin">원전 다섯 장면 보기</button><button class="big-link" data-sg="re" style="background:var(--red)">다시 나누기</button>'}}
+
+/* ── 놀이판 ── */
+function setY(p){doll.style.setProperty('--y',p+'%')}
+function up(){setY(8);stage.classList.add('up');$('#tip').style.display='none'}
+function setDoll(k){cur=k;$('#dimg').src=D+'d_'+k+'.png';document.documentElement.style.setProperty('--c','var('+DOLLS[k][1]+')');$$('#who button').forEach(function(b){b.classList.toggle('sel',b.dataset.doll==k)})}
+$('#who').innerHTML=Object.keys(DOLLS).map(function(k){return '<button data-doll="'+k+'">'+DOLLS[k][0]+'</button>'}).join('');
+function nod(){doll.classList.remove('nod');void doll.offsetWidth;doll.classList.add('nod')}
+/* 포장을 잡고 밀어 올리기 = 대잡이 */
+(function(){var pj=$('#pojang'),y0=null,p0=112,pc=112;
+ pj.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;y0=e.clientY;p0=pc;doll.classList.add('drag');pj.setPointerCapture(e.pointerId)});
+ pj.addEventListener('pointermove',function(e){if(y0===null)return;pc=Math.max(-4,Math.min(112,p0+(e.clientY-y0)/doll.offsetHeight*100));setY(pc);if(pc<70)$('#tip').style.display='none'});
+ function end(){if(y0===null)return;y0=null;doll.classList.remove('drag');if(pc<60){pc=8;setY(8);stage.classList.add('up');nod()}else{pc=112;setY(112)}}
+ pj.addEventListener('pointerup',end);pj.addEventListener('pointercancel',end);
+ pj.style.touchAction='none';window._setPc=function(v){pc=v}})();
+doll.addEventListener('click',nod);$('#nodbtn').onclick=function(){up();window._setPc(8);nod()};
+function chunks(t){var out=[];t.split(/\n+/).forEach(function(l){l=l.trim();if(!l)return;(l.match(/[^.!?…~]+[.!?…~]*/g)||[l]).forEach(function(s){s=s.trim();if(!s)return;
+  while(s.length>30){var c=s.lastIndexOf(' ',30);if(c<10)c=30;out.push(s.slice(0,c));s=s.slice(c).trim()}if(s)out.push(s)})});return out}
+function clearT(){timer.forEach(clearTimeout);timer=[]}
+function perform(text){clearT();line=text;var cs=chunks(text),t=1100;$('#p3').scrollIntoView({behavior:'smooth',block:'start'});
+ say.classList.remove('on');$('#sanb').classList.remove('on');up();window._setPc(8);stage.classList.add('live');
+ cs.forEach(function(c){timer.push(setTimeout(function(){say.classList.remove('on');setTimeout(function(){say.textContent=c;say.classList.add('on');nod()},130)},t));t+=Math.max(1500,c.length*115)});
+ timer.push(setTimeout(function(){nod();$('#sanb').classList.add('on');document.body.classList.add('done')},t+300))}
+var n=0;$('#eol').onclick=function(){n++;$('#eoln').textContent=n;var f=document.createElement('div');f.className='flo';f.textContent='얼씨구';f.style.left=(8+Math.random()*70)+'%';stage.appendChild(f);setTimeout(function(){f.remove()},1300);nod()};
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+$('#share').onclick=function(){var url=location.origin+location.pathname+'#j='+enc({d:cur,t:line.slice(0,140)}),m=$('#msg');
+ if(navigator.share){navigator.share({title:'스탠드업 × 꼭두각시',text:DOLLS[cur][0]+'가 한마디 합니다',url:url}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){m.textContent='링크를 복사했습니다. 붙여 넣어 보내세요.'},function(){m.textContent=url})}else{m.textContent=url}};
+
+/* ── 장구: 소리를 그 자리에서 만들어 낸다 ── */
+var AC;function hit(k){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
+ function drum(f,d,g){var o=AC.createOscillator(),v=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.8,t);o.frequency.exponentialRampToValueAtTime(f,t+.06);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d)}
+ function tak(g){var b=AC.createBuffer(1,AC.sampleRate*.08,AC.sampleRate),c=b.getChannelData(0);for(var i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,3);var s=AC.createBufferSource(),v=AC.createGain(),f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=1800;s.buffer=b;v.gain.value=g;s.connect(f).connect(v).connect(AC.destination);s.start(t)}
+ if(k=='쿵')drum(70,.5,.9);if(k=='덕')tak(.8);if(k=='덩'){drum(70,.5,.8);tak(.7)}}catch(e){}
+ var l=$('#jlog');l.textContent=(l.textContent+' '+k).slice(-60);nod()}
+
+/* ── 누르기 한곳에서 받기 ── */
+document.addEventListener('click',function(e){var t;
+ if(t=e.target.closest('[data-j]')){hit(t.dataset.j);return}
+ if(t=e.target.closest('[data-doll]')){setDoll(t.dataset.doll);up();window._setPc(8);nod();return}
+ if(t=e.target.closest('[data-sg]')){if(t.dataset.sg=='re'){sg={i:0,a:[],b:[]}}else{sg[t.dataset.sg].push(SEGAN[sg.i]);sg.i++}drawSegan();return}
+ if(t=e.target.closest('[data-room2]')){var r=ROOMS[t.dataset.room2]();rt.textContent=r[0];rb.innerHTML=r[1];rb.scrollTop=0;return}
+ if(t=e.target.closest('[data-seed]')){var x=$('#txt');x.value=t.dataset.seed+':\n';x.focus();x.dispatchEvent(new Event('input',{bubbles:true}));return}
+ if(e.target.id=='go'){var v=$('#txt').value.trim();if(!v)return;history.back();setTimeout(function(){perform(v)},350);return}
+ if(t=e.target.closest('[data-door]')){if(!isOpen()){var l=$('#shut');l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');$('#lockmsg').textContent=Date.now()>=OPEN_AT.getTime()?'조금만 기다려 주세요. 문은 곧 열립니다.':'아직입니다. 공연이 끝나고 오픈됩니다.';return}
+  openRoom('door');fetch('after'+t.dataset.door+'.html',{cache:'no-store'}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(h){$('#storybox').outerHTML=h}).catch(function(){$('#storybox').textContent='곧 올라옵니다.'});return}
+ if(t=e.target.closest('[data-room]')){if(t.dataset.room=='write'){document.body.classList.remove('done');clearT();say.classList.remove('on');$('#sanb').classList.remove('on');$('#msg').textContent=''}openRoom(t.dataset.room);return}
+ if(t=e.target.closest('[data-song]')){playSong(SONGS.map(function(s){return s.id}).indexOf(t.dataset.song));return}
+ if(t=e.target.closest('[data-card]')){var c=CARDS[t.dataset.card];$$('.grid24 button').forEach(function(b){b.classList.remove('sel')});t.classList.add('sel');$('#one').innerHTML='<i>'+c.k+'</i><b>'+c.n+'</b><p>'+c.q+'</p><small>'+c.p+' · 조문식 정리 『꼭두각시인형극 대본』(2002)</small>';$('#one').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(e.target.id=='rx'||e.target.classList.contains('dim')){history.back();return}
+ if(t=e.target.closest('a[href="#"]')){e.preventDefault()}
+});
+document.addEventListener('input',function(e){if(e.target.id=='txt'){$('#cnt').textContent=e.target.value.length;$('#go').disabled=!e.target.value.trim()}});
+document.addEventListener('play',function(e){if(e.target.tagName=='VIDEO'){au.pause();$$('video').forEach(function(v){if(v!=e.target)v.pause()})}},true);
+
+/* ── 둘러보기 ── */
+$('#walk').onclick=function(){$('#p1').scrollIntoView({behavior:'smooth'})};
+(function(){
+ /* 자동으로 한 바퀴: 화면이 저절로 천천히 내려가고, 집마다 잠깐 선다. 건드리면 멈춘다 */
+ var on=false,raf=0,last=0,hold=0,next=1,y=0,bar=$('#autobar');
+ function tops(n){var el=$('#p'+n);return el?el.getBoundingClientRect().top+window.pageYOffset-70:1e9}
+ function unmark(){$$('.place.now').forEach(function(x){x.className=x.className.replace(' now','')})}
+ function stop(){if(!on)return;on=false;cancelAnimationFrame(raf);$('#auto').textContent='자동으로 한 바퀴';bar.className='';unmark()}
+ function frame(t){if(!on)return;var dt=Math.min(60,t-last);last=t;
+  if(hold>0){hold-=dt}
+  else{y+=dt*0.16;var max=document.documentElement.scrollHeight-window.innerHeight;
+   if(next<=6&&y>=tops(next)){y=tops(next);hold=2600;unmark();var el=$('#p'+next);el.className+=' now';var h=el.querySelector('h2,h3');$('#autotxt').textContent=next+' / 6 · '+(h?h.textContent.replace(/\s+/g,' '):'');next++}
+   if(y>=max){window.scrollTo(0,max);stop();return}
+   window.scrollTo(0,y)}
+  raf=requestAnimationFrame(frame)}
+ $('#auto').onclick=function(){if(on){stop();return}on=true;this.textContent='멈추기';bar.className='on';$('#autotxt').textContent='자동으로 도는 중';
+  document.documentElement.style.scrollBehavior='auto';y=window.pageYOffset;next=1;while(next<=6&&tops(next)<y-5)next++;hold=0;last=performance.now();raf=requestAnimationFrame(frame)};
+ $('#autostop').onclick=stop;
+ ['touchstart','wheel','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(e){if(on&&!(e.target.closest&&e.target.closest('#auto,#autobar')))stop()},{passive:true})})})();
+
+/* ── 노래 ── */
+function setSong(i){songI=(i+SONGS.length)%SONGS.length;var s=SONGS[songI];$('#pt').textContent=s.t;$('#ps').textContent=s.w;au.src=s.f}
+function playSong(i){if(i==songI&&au.src&&!au.paused){au.pause();return}if(i!=songI||!au.src)setSong(i);$$('video').forEach(function(v){v.pause()});au.play()}
+function syncPlay(){var on=!au.paused;player.classList.toggle('on',on);$$('.play').forEach(function(b){b.classList.toggle('on',on&&b.dataset.song==SONGS[songI].id)})}
+$('#pp').onclick=function(){if(!au.src)setSong(0);au.paused?au.play():au.pause()};
+$('#nx').onclick=function(){setSong(songI+1);au.play()};
+au.addEventListener('play',syncPlay);au.addEventListener('pause',syncPlay);
+au.addEventListener('ended',function(){setSong(songI+1);au.play()});
+au.addEventListener('timeupdate',function(){$('#prog').style.width=(au.currentTime/(au.duration||1)*100)+'%'});
+
+/* ── 닫힌 집: 토요일 3시에 열린다 ── */
+var READY=false;   /* 닫힌 집 안(after1~4.html)이 준비되면 true */
+function isOpen(){if(!READY)return false;return Date.now()>=OPEN_AT.getTime()||(location.protocol=='file:'&&/[?&]open/.test(location.search))}
+function tick(){if(Date.now()>=OPEN_AT.getTime())document.body.className+=(/ done/.test(document.body.className)?'':' done');
+ if(!READY&&Date.now()>=OPEN_AT.getTime()){$('#cd').style.display='none';$('#cdlab').style.display='none';$('#lockmsg').textContent='공연이 끝났습니다. 문은 곧 열립니다.';return}
+ if(isOpen()){$('#seal').innerHTML='열림';$('#lockmsg').textContent='열렸습니다. 문을 눌러 들어가세요.';$('#cd').style.display='none';$('#cdlab').style.display='none';$$('.doors button').forEach(function(b){b.classList.add('open');b.querySelector('span').textContent='들어가기'});return}
+ var s=Math.max(0,Math.floor((OPEN_AT-Date.now())/1000)),p=function(x){return ('0'+x).slice(-2)};
+ $('#cD').textContent=Math.floor(s/86400);$('#cH').textContent=p(Math.floor(s%86400/3600));$('#cM').textContent=p(Math.floor(s%3600/60));$('#cS').textContent=p(s%60);setTimeout(tick,1000)}
+tick();
+
+/* ── 시작: 받은 링크면 그 무대부터 ── */
+(function(){var m=/[#&]j=([\w-]+)/.exec(location.hash),o=m&&dec(m[1]);setDoll('kkok');
+ if(o&&DOLLS[o.d]&&typeof o.t=='string'&&o.t.trim()){setDoll(o.d);setTimeout(function(){perform(o.t.slice(0,140))},600)}})();
+</script>
+</body>
+</html>
