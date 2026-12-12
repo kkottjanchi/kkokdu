@@ -338,6 +338,9 @@ body{background:#030210}
 .todo{display:none!important}
 .row:has(.todo),dl.info>div:has(.todo),dl.cast>div:has(.todo),p.note:has(.todo),p:has(>.todo:only-child),li:has(>.todo:only-child){display:none!important}
 .done .qr,.done .qrb{display:none!important}
+
+.q{display:block;margin-top:8px;padding:8px 10px;border-left:4px solid var(--t,var(--gold));background:#f6f1ff;font-family:var(--serif);font-weight:600;font-size:14.5px;line-height:1.6}
+.gi{display:block}.gi span{display:block;margin-bottom:10px;font-size:14.5px;line-height:1.7}.gi em{display:block;font-style:normal;font-size:12px;font-weight:700;opacity:.75}
 </style>
 </head>
 <body>
@@ -532,12 +535,12 @@ function act(n,role,name,dollN,img,col,d,p){img='';d='';var ph=WHO[name]?'<figur
 
 /* ── 방(榜)과 종이 ── */
 var ROOMS={
- show:function(){return ['공연','<p class="lead">꼭두각시놀음은 원래 판마다, 노는 사람마다 이야기가 달랐다. 그런데 지금 남은 대본은 단 하나. 이수자와 스탠드업 코미디언, 기획자가 마이크를 잡고 이 하나뿐인 대본을 다각도로 깐다. 그리고 <b>쫓겨난 꼭두각시의 그다음 이야기</b>로 새 대본을 쓴다. 무엇에 웃을지는 관객이 정한다.</p><dl class="info"><div><dt>일시</dt><dd><b>2026.12.11.(금) 19:30</b><br><b>2026.12.12.(토) 15:00</b></dd></div><div><dt>장소</dt><dd><b>김희수아트센터 SPACE1</b><br>서울시 동대문구 홍릉로 118</dd></div><div><dt>시간</dt><dd>러닝타임 70분 · 관람연령 12세 이상</dd></div><div><dt>기획의 글</dt><dd><span class="todo">[SEMI가 쓰는 칸]</span></dd></div></dl><a class="qr" href="https://naver.me/5fdtS1AF" target="_blank" rel="noopener"><img src="m/qr_ticket.png" alt="예매 QR"><span><b>관람료 무료 (예약)</b>QR을 누르면 네이버 예약이 열립니다 →</span></a><img src="'+M+'poster.jpg" alt="포스터" style="margin-top:22px">']},
+ show:function(){return ['공연','<p class="lead">꼭두각시놀음은 원래 판마다, 노는 사람마다 이야기가 달랐다. 그런데 지금 남은 대본은 단 하나. 이수자와 스탠드업 코미디언, 기획자가 마이크를 잡고 이 하나뿐인 대본을 다각도로 깐다. 그리고 <b>쫓겨난 꼭두각시의 그다음 이야기</b>로 새 대본을 쓴다. 무엇에 웃을지는 관객이 정한다.</p><dl class="info"><div><dt>일시</dt><dd><b>2026.12.11.(금) 19:30</b><br><b>2026.12.12.(토) 15:00</b></dd></div><div><dt>장소</dt><dd><b>김희수아트센터 SPACE1</b><br>서울시 동대문구 홍릉로 118</dd></div><div><dt>시간</dt><dd>러닝타임 70분 · 관람연령 12세 이상</dd></div><div><dt>기획의 글</dt><dd><span class="gi"><span>전통예술 꼭두각시놀음 개그 코드를 스탠드업 코미디로 전환해서 동시대의 다양성을 찾아 웃음 주권을 되찾고자 한다. 이런 글을 썼었죠.</span><span>꼭두각시놀음을 연행하는 남사당패에는 곰뱅이쇠라는 역할이 있어요. 마을에 먼저 들어가서 "여기서 좀 놀아도 됩니까" 물어보는 사람. 마을 높은 사람이 “된다” 그러면 뒤에 대고 외쳐요. "야, 곰뱅이 텄다!"</span><span>위의 기획서로 지난 4월 수림문화재단에 물어본 거죠. “여기서 좀 놀아도 되겠습니까?” “된다” 그러더라구요. 와우 “곰뱅이 텄다” 그렇게 &lt;스탠드업 x 꼭두각시&gt;가 시작됐습니다.</span><span>저는 전통이 한 곳에 머물지 말고 다양한 사회 경험을 했으면 좋겠다고 생각했어요, 그리고 각자의 웃음을 좀 찾아 주면 좋겠다고.</span><span>앞으로도 각자의 상황에서 보이는 웃음을 대변할 수 있는 꼭두각시놀음 만들어보려고 합니다.</span><em>최샘이 · 무대에서 하는 말에서</em></span></dd></div></dl><a class="qr" href="https://naver.me/5fdtS1AF" target="_blank" rel="noopener"><img src="m/qr_ticket.png" alt="예매 QR"><span><b>관람료 무료 (예약)</b>QR을 누르면 네이버 예약이 열립니다 →</span></a><img src="'+M+'poster.jpg" alt="포스터" style="margin-top:22px">']},
  order:function(){return ['순서',(whoAll()?'':'<figure style="margin:0 -20px 18px"><img src="'+M+'poster_top.jpg" alt="출연자 네 사람"></figure>')+
-  act(1,'스탠드업 코미디언','김보은','꼭두각시','tz_1.jpg','--pink','꼭두각시: 박첨지의 큰 마누라. 영감을 찾아 삼천리를 헤매다 돌아온다.','스탠드업 코미디언 김보은이 꼭두각시 쪽에서 마이크를 잡습니다.')+
-  act(2,'스탠드업 코미디언','고은별','덜머리집','tz_2.jpg','--peri','덜머리집: 박첨지가 새로 얻은 작은 마누라. "용산 삼개 덜머리집"','스탠드업 코미디언 고은별이 덜머리집 쪽에서 마이크를 잡습니다.')+
-  act(3,'꼭두각시놀음 이수자','박용화','홍동지','tz_4.jpg','--mint','홍동지: 박첨지의 조카. 온몸이 붉고, 벗은 몸으로 다닌다.','꼭두각시놀음 이수자 박용화가 홍동지 쪽에서 마이크를 잡습니다.')+
-  act(4,'기획 · 출연','최샘이','','','--yel','무엇에 웃을지는 관객이 정합니다.','<span class="todo">[이 칸 문장은 SEMI가 정합니다]</span>')+
+  act(1,'스탠드업 코미디언','김보은','꼭두각시','tz_1.jpg','--pink','꼭두각시: 박첨지의 큰 마누라. 영감을 찾아 삼천리를 헤매다 돌아온다.','스탠드업 코미디언 김보은이 꼭두각시 쪽에서 마이크를 잡습니다.<span class="q">“안녕하세요. 스탠드업 코미디언 김보은입니다. 제가 오늘은 스탠드업 코미디언으로 나왔지만 평소는 배우로 연극을 하고 있습니다.”</span>')+
+  act(2,'스탠드업 코미디언','고은별','덜머리집','tz_2.jpg','--peri','덜머리집: 박첨지가 새로 얻은 작은 마누라. "용산 삼개 덜머리집"','스탠드업 코미디언 고은별이 덜머리집 쪽에서 마이크를 잡습니다.<span class="q">“안녕하세요, 제가 그 여사당패의 작가…인데요.”</span>')+
+  act(3,'꼭두각시놀음 이수자','박용화','홍동지','tz_4.jpg','--mint','홍동지: 박첨지의 조카. 온몸이 붉고, 벗은 몸으로 다닌다.','꼭두각시놀음 이수자 박용화가 홍동지 쪽에서 마이크를 잡습니다.<span class="q">“안녕하세요, 남사당놀이 이수자 박용화입니다.”</span>')+
+  act(4,'기획 · 출연','최샘이','','','--yel','무엇에 웃을지는 관객이 정합니다.','<span class="q">“제가 따로 프로그램북을 만들지 못해서 프로그램 소개 겸, 저도 배운 조크 잠시 풀려고 나왔습니다.”</span>')+
   '<p class="note"><span class="todo">[입력: 출연자별 약력 · 한마디]</span></p>']},
  chars:function(){var c=[['bak','tz_3.jpg','박첨지','영감','--yel'],['kkok','tz_1.jpg','꼭두각시','박첨지의 큰 마누라. 영감을 찾아 삼천리를 헤매다 돌아온다.','--pink'],['deol','tz_2.jpg','덜머리집','박첨지가 새로 얻은 작은 마누라. "용산 삼개 덜머리집"','--peri'],['hong','tz_4.jpg','홍동지','박첨지의 조카. 온몸이 붉고, 벗은 몸으로 다닌다.','--mint']];
   return ['캐릭터 설명','<p class="note" style="margin-bottom:14px">캐릭터 시트는 옆으로 밀어 보세요. 누르면 크게 열립니다.</p>'+c.map(function(x){return '<div class="act" style="--t:var('+x[4]+')"><div class="bar"><div class="w"><b>'+x[2]+'</b></div></div><p class="d" style="margin:0 0 10px">'+x[3]+'</p><div class="sheets"><a href="m/sheet_'+x[0]+'_wood.jpg" target="_blank"><img loading="lazy" src="m/sheet_'+x[0]+'_wood.jpg" alt="'+x[2]+' 캐릭터 시트"></a><a href="m/sheet_'+x[0]+'_illust.jpg" target="_blank"><img loading="lazy" src="m/sheet_'+x[0]+'_illust.jpg" alt="'+x[2]+' 캐릭터 시트 일러스트"></a><img loading="lazy" src="'+M+x[1]+'" alt=""></div></div>'}).join('')+'<p class="note">원전: 조문식 정리 『꼭두각시인형극 대본』(2002)</p>']},
